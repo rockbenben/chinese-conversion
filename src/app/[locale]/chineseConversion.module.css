@@ -1,0 +1,378 @@
+/* Craft Studio surface for Chinese Conversion:
+   Tier 1 — 50/50 side-by-side comparison workbench (.workbench) or sequential batch view (.workbenchBatch)
+   Tier 2 — Slim Conversion Bar (.hub: quick CTAs + variant pills + compact custom swap)
+   Tier 3 — Options & Custom Rules Strip (.optionsCard) */
+.workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Tier 2: Slim Conversion Bar ────────────────────────────────────── */
+.hub {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.hubPrimary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 12px 16px;
+}
+
+.quickActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.quickBtn {
+  min-width: 118px;
+}
+
+.hubDivider {
+  width: 1px;
+  height: 24px;
+  background: var(--border-subtle);
+  flex: none;
+}
+
+@media (max-width: 767px) {
+  .hubDivider {
+    display: none;
+  }
+}
+
+.standardGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.groupLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.standardPills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.standardPill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 3px 10px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.standardPill:hover:not(:disabled) {
+  border-color: var(--accent-border);
+  color: var(--text-primary);
+}
+
+.standardPillActive {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.standardPill:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.hubCustom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+}
+
+.customRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.customSelect {
+  flex: 1 1 180px;
+  min-width: 150px;
+  max-width: 240px;
+}
+
+@media (max-width: 520px) {
+  .customSelect {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* ── Tier 3: Options & Custom Replacement Rules Card ────────────────── */
+.optionsCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: var(--shadow-card);
+}
+
+.optionsGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  min-width: 0;
+}
+
+.inlineToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+.rulesStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  min-width: 0;
+}
+
+.ruleCounts {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs, 4px);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  color: var(--text-secondary);
+  transition: opacity 0.2s ease;
+}
+
+.ruleCountsDim {
+  opacity: 0.5;
+}
+
+.ruleCountNum {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ── Tier 1: Side-by-Side Comparison Workbench & Batch Mode ─────────── */
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.workbenchBatch {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.resultEmptyCard {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .workbench {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .resultEmptyCard {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--bg-surface);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-lg, 12px);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+.paneSlot {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.emptyHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.accentDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.emptyBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.emptyBadge {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.emptyHint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 34ch;
+}
+
+.resultCard {
+  height: 100%;
+  border-color: var(--accent-border);
+}
+
+.resultCard :global(.ant-card-body) {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.directionPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs, 4px);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.directionArrow {
+  color: var(--text-tertiary);
+}
+
+:global([dir="rtl"]) .directionArrow {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+.diffBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.diffBadge {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+
+.diffBadgeMuted {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.diffView {
+  min-height: 276px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding: 8px 11px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg-surface);
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text-primary);
+}
+
+.diffMark {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-bottom: 1px solid var(--accent-border);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 500;
+}
+
+.batchProgressCard {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg, 12px);
+  padding: 12px 16px;
+  box-shadow: var(--shadow-card);
+}

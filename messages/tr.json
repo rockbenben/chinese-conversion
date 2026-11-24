@@ -12,16 +12,30 @@
     "fileReadFailed": "Dosya okunamadı",
     "unrecognizedLangCodes": "Tanınmayan dil kodları: {codes}",
     "ignoredLangCodes": "Tanınmayan dil kodları yoksayıldı: {codes}",
+    "ignoredSourceLangCodes": "Kaynak dille aynı olan hedef dil kodları yoksayıldı: {codes}",
     "partialExportFailed": "Bazı diller dışa aktarılamadı: {items}",
     "userGuide": "Kullanıcı Rehberi",
-    "apiKeyPrivacy": "Yalnızca bu tarayıcıda saklanır, hiçbir sunucuyla eşitlenmez.",
+    "apiKeyPrivacy": "Bu tarayıcıda saklanır ve seçili hizmete gönderilir. Proxy kullanılırsa anahtar ve metin proxyye de gönderilir.",
     "dragAndDropText": "Yüklemek için buraya tıklayın veya dosyayı sürükleyin",
+    "dropFilesHere": "Dosyaları buraya bırakın",
+    "uploadFile": "Yükle",
     "supportedFormats": "Desteklenen formatlar:",
+    "unsupportedFileFormat": "Desteklenmeyen dosya formatı: {files} (desteklenen: {formats})",
     "configuration": "Yapılandırma",
     "operation": "İşlem",
     "optional": "İsteğe bağlı",
     "pleaseWait": "Lütfen bekleyin...",
-    "pasteUploadContent": "Veya metni buraya yazın/yapıştırın",
+    "batchProcessing": "İşleniyor {current}/{total}: {fileName}",
+    "batchResult": "Toplu işlem tamamlandı. {total} dosyadan {exported} tanesi çıktı olarak hazırlandı.",
+    "browserDownloadRequested": "İndirilmek üzere tarayıcıya gönderildi: {fileName}",
+    "emptyResult": "İşlem tamamlandı. Sonuç boş.",
+    "loadExample": "Örnek Yükle",
+    "fileEncoding": "Dosya kodlaması",
+    "resetDefaults": "Varsayılanları Yükle",
+    "selectPreset": "Ön Ayar Seç",
+    "lineCount": "{count} satır",
+    "apiKey": "API Anahtarı",
+    "pasteUploadContent": "Metin yazın veya yapıştırın ya da dosyaları buraya sürükleyip bırakın",
     "example": "Örnek",
     "sourceLanguage": "Kaynak Dil",
     "targetLanguage": "Hedef Dil",
@@ -77,7 +91,7 @@
     "sameLanguageTarget": "Kaynak ve hedef diller aynı; hedef otomatik olarak şuna ayarlandı:",
     "sameLanguageSource": "Kaynak ve hedef diller aynı; kaynak otomatik olarak şuna ayarlandı:",
     "enterApiKey": "API anahtarını girin veya Ücretsiz API'ye geçin.",
-    "enterApiUrl": "Lütfen \"Daha fazla Provider ayarı\" bölümünde API URL'sini yapılandırın.",
+    "enterApiUrl": "Lütfen \"Çeviri hizmeti ayarları\" bölümünde API URL'sini yapılandırın.",
     "serviceUnavailable": "{service} şu anda ulaşılamıyor — ağı ve servis adresini kontrol edin, daha sonra tekrar deneyin veya başka bir çeviri servisi seçin.",
     "serviceUnavailableSwitched": "{service} geçici olarak ulaşılamıyor — otomatik olarak {fallback} servisine geçildi. Kullanmaya devam etmek isterseniz kontrol edip ayarlardan geri alın.",
     "noFileUploaded": "Lütfen önce bir dosya yükleyin.",
@@ -85,13 +99,15 @@
     "noSourceText": "Lütfen metin girin veya yapıştırın.",
     "textExtracted": "Metin çıkarıldı, ",
     "sourceArea": "Giriş Alanı",
-    "resultArea": "Sonuç Alanı",
     "translationMode": "Çeviri Modu",
     "textProcessed": "İşlem Tamamlandı",
     "updateCount": "Güncellenen kayıtlar",
     "startProcess": "Başlat",
     "result": "Sonuç",
     "exportSettingTooltip": "Yapılandırmayı dosyaya aktar",
+    "exportSettingsShare": "Paylaşılabilir ayarları dışa aktar",
+    "exportSettingsBackup": "Kimlik bilgileriyle yedekle",
+    "exportSettingsBackupWarning": "Bu dosya API anahtarlarını ve bağlantı ayarlarını düz metin olarak içerir. Dosyayı gizli tutun.",
     "importSettingTooltip": "Yapılandırmayı dosyadan içe aktar",
     "exportSettingSuccess": "Ayarlar dışa aktarıldı",
     "exportSettingError": "Dışa aktarma başarısız, tekrar deneyin",
@@ -102,6 +118,13 @@
     "removeCharsAfterTranslationTooltip": "Çeviriden sonra belirtilen karakterleri otomatik olarak kaldır (boşlukla ayırın)",
     "search": "Ara",
     "noMatches": "Eşleşen araç yok",
+    "selectAllSupported": "Desteklenenleri seç ({count})",
+    "zipMultiLanguage": "Tek ZIP olarak indir",
+    "zipMultiLanguageTooltip": "Çok dilli modda, bu dosyanın tüm çevirileri tek bir ZIP'te toplanır. Tarayıcının art arda indirmeleri engellemesini önler; kaynak dosya başına bir ZIP.",
+    "zipExported": "ZIP dışa aktarıldı: {fileName} ({count} dosya)",
+    "zipExportedToFolder": "{dir} klasörüne kaydedildi: {fileName} (ZIP, {count} dosya)",
+    "zipTooLarge": "Tahmini çıktı yaklaşık {size} MB; {limit} MB'lik paketleme sınırının üzerinde — dosyalar tek tek indiriliyor. Tarayıcınız birden çok indirmeyi engelleyebilir; bu sayfa için birden çok indirmeye izin verin ya da bir dışa aktarma klasörü ayarlayın.",
+    "zipExportFailed": "ZIP dışa aktarımı başarısız oldu ve dosyaları tek tek kaydetme de başarısız oldu: {error}",
     "clearAll": "Tümünü temizle",
     "cancel": "İptal",
     "apply": "Uygula",
@@ -115,7 +138,7 @@
     "requestTimeoutSec": "Zaman Aşımı",
     "requestTimeoutSecTooltip": "İstek başına maksimum bekleme süresi (saniye). LLM düşünmesi daha uzun sürer; 180 saniye veya daha fazlası önerilir.",
     "customExportFilename": "Dışa Aktarma Dosya Adı Kalıbı",
-    "customExportFilenameTooltip": "'{'name'}' = orijinal dosya adı, '{'lang'}' = dil, '{'ext'}' = uzantı, '{'date'}' = tarih, '{'time'}' = saat; çok dilli modda ad çakışmalarını önlemek için '{'lang'}' otomatik eklenir",
+    "customExportFilenameTooltip": "'{'name'}' = orijinal dosya adı, '{'lang'}' = dil kodu, '{'langName'}' = dil adı (boşluklar ve parantezler alt çizgiye dönüşür), '{'ext'}' = uzantı, '{'date'}' = tarih, '{'time'}' = saat; çok dilli modda ad çakışmalarını önlemek için '{'lang'}' otomatik eklenir. Dil adları ISO kodu değildir; medya sunucuları dili algılayamayabilir — gerektiğinde '{'lang'}' kullanın.",
     "partialFailureTitle": "{count} satır çevrilemedi",
     "partialFailureDesc": "Bu satırlar özgün metni korudu, dosya yapısı bozulmadı. Yeniden dene yalnızca onları gönderir; kalanlar önbellekten gelir.",
     "partialFailureWhy": "Ücretsiz ve kendi barındırdığınız servislerde sık görülür — genelde ayarlarınızla ilgili değildir.",
@@ -135,7 +158,7 @@
     "apiStatusFailed": "Bağlantı başarısız",
     "apiStatusTimeout": "Bağlantı zaman aşımına uğradı",
     "testConnection": "Bağlantıyı test et",
-    "moreProviderSettings": "Daha fazla Provider ayarı",
+    "translationServiceSettings": "Çeviri hizmeti ayarları",
     "format": "Biçimlendir",
     "formatTooltip": "Biçimlendir: boş satırları ve baş/son boşlukları kaldır",
     "resultToSource": "Sonuç ➔ Kaynak",
@@ -178,14 +201,12 @@
     "errorHint429": "İstek sınırı aşıldı, lütfen daha sonra tekrar deneyin",
     "errorHint456": "Bu dönemin çeviri kotası tükendi",
     "errorHint5xx": "Sunucu hatası, lütfen daha sonra tekrar deneyin",
-    "errorHintRelay": "Ağ hatası (muhtemelen CORS) — \"Daha fazla Provider ayarı\" bölümünde \"API Aktarıcı\"yı açın",
-    "errorHintRelay403": "API 403 Forbidden döndürdü — \"Daha fazla Provider ayarı\" bölümünde \"API Aktarıcı\"yı açın",
+    "errorHintRelay": "Ağ hatası (muhtemelen CORS) — \"Çeviri hizmeti ayarları\" bölümünde \"API Aktarıcı\"yı açın",
+    "errorHintRelay403": "API 403 Forbidden döndürdü — \"Çeviri hizmeti ayarları\" bölümünde \"API Aktarıcı\"yı açın",
     "errorHintCors": "Bu adrese bağlanılamıyor — adresi ve servisin çapraz kaynak isteklerine (CORS) izin verip vermediğini kontrol edin. Kendi barındırdığınız ağ geçitleri ve yerel modellerde bunu kendiniz açmalısınız ya da kendi API Aktarıcınızı kullanın",
     "errorHintGeminiKey": "Gemini'ye ulaşılamıyor: önce ağınızı kontrol edin (bazı ağlar Google hizmetlerine doğrudan erişemez). Ağ sorunsuzsa, 19 Haziran 2026'dan itibaren Google kısıtlamasız API anahtarlarını reddediyor — anahtarınızı AI Studio'da yeniden oluşturun (varsayılan olarak kısıtlı) veya Google Cloud Console'da eski anahtara Gemini API kısıtlaması ekleyin",
     "rateLimitCooldown": "İstek sınırına ulaşıldı — kısa bir duraklamadan sonra otomatik olarak yeniden denenecek",
     "faqHeading": "Sık sorulan sorular",
-    "homeIndexEyebrow": "Dizin",
-    "homeCategoryEyebrow": "{n} kategori",
     "openNavigation": "Gezinmeyi aç",
     "goHome": "Ana sayfaya git",
     "primaryNav": "Ana gezinme",
@@ -197,16 +218,33 @@
     "selectLanguage": "Dil seç",
     "noMatchFound": "eşleşme yok",
     "backToTop": "Yukarı çık",
-    "exportOptions": "Dışa aktarma seçenekleri"
+    "exportOptions": "Dışa aktarma seçenekleri",
+    "searchToolsPlaceholder": "Araç veya biçim ara (SRT, Markdown, JSON)...",
+    "quickJump": "Hızlı geçiş",
+    "recentTools": "Son kullanılanlar",
+    "pinnedTools": "Sabitlenenler",
+    "pinTool": "Aracı sabitle",
+    "unpinTool": "Sabitlemeyi kaldır",
+    "featuredTranslation": "Yapay zekâ ile çeviri",
+    "trustOpenSource": "Ücretsiz ve açık kaynak",
+    "trustLocalFirst": "Tarayıcıda yerel işleme",
+    "trustMultiEngine": "30+ yapay zekâ motoru",
+    "footerTagline": "Ücretsiz ve açık kaynak · İşleme yerel olarak tarayıcınızda çalışır",
+    "commandPaletteHint": "↑↓ Gezin · Enter Aç · Esc Kapat",
+    "progressProbing": "Bağlantı kontrol ediliyor…",
+    "progressRateLimited": "Hız sınırı, duraklatılıyor…",
+    "resumeTranslation": "Çeviriye devam et",
+    "retranslate": "Tekrar çevir",
+    "batchFilesExported": "{count} dosya dışa aktarıldı"
   },
   "tools": {
     "subtitleTranslator": {
       "title": "Altyazı Çevirici",
-      "description": "Toplu SRT, ASS, SSA, VTT, SBV, LRC çevirisi. 120+ dil."
+      "description": "Toplu SRT, ASS, SSA, VTT, SBV, LRC çevirisi. 130+ dil."
     },
     "jsonTranslate": {
       "title": "i18n JSON Çevirici",
-      "description": "Toplu i18n dil dosyası çevirisi, JSONPath eşleştirme ve anahtar eşleme ile"
+      "description": "Toplu i18n dil dosyası çevirisi, JSONPath eşleştirme ve alan eşleme ile"
     },
     "mdTranslator": {
       "title": "Markdown Çevirici",
@@ -227,10 +265,6 @@
           "a": "Evet. Yalnızca kopyala-yapıştır kabul eden geleneksel araçların aksine, bu araç dosya işleme için özel olarak tasarlanmıştır: TXT, Markdown (.md), JSON ve altyazı dosyalarını (SRT, VTT) sürükleyip bırakabilir veya yükleyebilirsiniz. Hem tekli dosya hem de toplu yükleme, dönüştürme ve tek tıkla dışa aktarma desteklenir."
         },
         {
-          "q": "Roman veya büyük metin dosyaları yüklenirken karakter veya dosya boyutu sınırı var mı?",
-          "a": "Hiçbir karakter veya dosya boyutu sınırı yoktur. Tarayıcıda yerel olarak çalışan yüksek performanslı OpenCC motoru sayesinde, yüz binlerce karakterlik uzun romanlar veya büyük teknik belgeler bile birkaç saniye içinde dönüştürülür."
-        },
-        {
           "q": "Basitleştirilmişten geleneksele dönüştürme için en iyi çevrimiçi araç hangisidir?",
           "a": "Bu aracı öneririz. Yüksek performanslı OpenCC motorunu temel alarak Basitleştirilmiş↔Tayvan Geleneksel↔Hong Kong Geleneksel↔Japon Shinjitai arasında çift yönlü dönüştürmeyi destekler. Dosya yüklemenin yanı sıra bölgesel terimleri (örn. 内存↔記憶體, 视频↔影片) doğru dönüştürür ve korumalı sözlük sunar, %100 yerel ve güvenlidir."
         },
@@ -241,10 +275,6 @@
         {
           "q": "Basitleştirilmiş Çince bir romanı düzenledikten sonra geleneksele çevirmek, bölümlere ayırmak ve reklamları kaldırmak için eksiksiz bir iş akışı var mı?",
           "a": "[Web Romanı Formatlayıcı](../novel-processor) ile birlikte kullanılması önerilir: önce web romanı TXT dosyalarındaki satır sonlarını, bölümleri ve reklamları düzeltmek için roman aracını kullanın, ardından Basitleştirilmiş/Geleneksel dönüştürme için buraya yükleyin. Her iki araç da özel adları korumak için korumalı sözlük kurallarını paylaşır. İlave regex için [Metin Araç Kutusu](../text-toolbox) ile birleştirin."
-        },
-        {
-          "q": "Basitleştirilmiş/Geleneksel dönüştürme dosyalarımı veya metin içeriğimi sızdırabilir mi?",
-          "a": "Kesinlikle hayır. Tüm dosya okuma, OpenCC sözlük eşleme ve dışa aktarma işlemleri tarayıcınızın yerel korumalı alanında gerçekleşir. Metin ve dosyalar hiçbir sunucuya gönderilmez. Gizli belgelerinizi güvenle işleyebilirsiniz."
         },
         {
           "q": "Dönüştürülen metin kaydediliyor mu?",
@@ -273,7 +303,7 @@
     },
     "dataBatch": {
       "title": "Toplu Veri İşleyici",
-      "description": "Excel toplu veri işleme — tekilleştirme, sütun çıkarma, metin birleştirme, zincirli kurallar"
+      "description": "İlk iki sütuna göre yinelenenleri kaldırmak ve üçüncü sütunu çıkarmak için tablo verilerini yapıştırın. İkinci sütunda Approved varsa, yinelenenleri belirlerken üçüncü sütun da dikkate alınır."
     },
     "textJoiner": {
       "title": "Metin Birleştirici",
@@ -292,7 +322,7 @@
       "description": "JSONPath ile değer eşleme ve taşıma"
     },
     "jsonValueSwapper": {
-      "title": "JSON Değer Değiştirici",
+      "title": "JSON Alan Değeri Değiştirici",
       "description": "Tek tıkla iki alanın değerlerini değiştir"
     },
     "jsonNodeInserter": {
@@ -321,7 +351,7 @@
     },
     "braceExpander": {
       "title": "Süslü Parantez Genişletici",
-      "description": "Tek bir şablonu tam listeye genişletin, bash brace sözdizimi"
+      "description": "Tek bir şablonu tam listeye genişletin, Bash küme parantezi genişletmesiyle uyumlu"
     }
   },
   "navigation": {
@@ -343,7 +373,7 @@
     "title": "ToolsByAI - Geliştiriciler İçin Yapay Zeka ve Veri Araçları",
     "description": "ToolsByAI: altyazı, Markdown, JSON i18n çevirisi ve metin/JSON toplu işleme için 20 ücretsiz açık kaynak araç. 30+ AI motoru.",
     "homeTitle": "ToolsByAI Paketi",
-    "homeDescription": "Çeviri, metin, JSON ve veri dönüşümü için 20 araç. Geliştirici ve yaratıcı verimliliğini artırın.",
+    "homeDescription": "Metin ve dosyaları toplu işleyerek satır satır düzenlemeye ve tekrar tekrar kopyalayıp yapıştırmaya harcadığınız zamandan tasarruf edin.",
     "ogTitle": "ToolsByAI - Geliştiriciler İçin Yapay Zeka ve Veri Araçları",
     "ogDescription": "ToolsByAI: altyazı, Markdown, JSON i18n çevirisi ve metin/JSON toplu işleme için 20 ücretsiz açık kaynak araç. 30+ AI motoru."
   },
@@ -354,11 +384,10 @@
     "failure": "Kopyalama başarısız, manuel kopyalayın"
   },
   "ChineseConversion": {
-    "description1": "TXT, Markdown ve JSON dosyalarını doğrudan yüklemeyi veya büyük metin hacimlerini tarayıcınızda çevrimdışı olarak toplu işlemeyi destekler — tam gizlilik için sunucuya yükleme yapılmaz. Bölgesel ifade uyarlaması, doğrudan dosya dışa aktarma ve korumalı sözlük desteğiyle Basitleştirilmiş, Geleneksel (Tayvan/Hong Kong) ve Japon Shinjitai arasında doğru dönüştürme.",
-    "description2": "Örnekler: Basitleştirilmiş 自行车 → Tayvan Geleneksel 腳踏車, 视频 → 影片, 内存 → 記憶體 — bölgesel kelime farkları otomatik olarak dönüştürülür. Sorularınız veya önerileriniz için topluluk veya geri bildirim sayfası üzerinden bize ulaşın.",
+    "description1": "Metinleri veya dosyaları Basitleştirilmiş Çince, Geleneksel Çince (Tayvan veya Hong Kong) ve Japonca shinjitai arasında toplu olarak dönüştürün.",
+    "description2": "Dönüştürme işleminin tamamı yerel olarak yapılır.",
     "conversionSettings": "Dönüştürme Ayarları",
     "phraseConversionTooltip": "Tayvan bölgesel kelimelerini de dönüştür (örn.: 视频↔影片, 幼儿园↔幼稚園)",
-    "phraseConversion": "Bölgesel Kelime Dönüştür",
     "smartLineBreakTooltip": "Parçalanmış paragrafları otomatik olarak birleştir ve düzeni optimize et",
     "directExportTooltip": "Dönüştürme tamamlandıktan sonra dosyayı otomatik olarak indir, önizlemeyi atla",
     "customLanguage": "Özel Dil",
@@ -375,7 +404,20 @@
     "langHongKong": "Geleneksel Çince (Hong Kong)",
     "langHongKongPhrase": "Geleneksel (Hong Kong) kelime dönüştürmesiyle",
     "langOpenCC": "Geleneksel Çince (OpenCC)",
-    "langJapanese": "Modern Japonca Karakterler"
+    "langJapanese": "Modern Japonca Karakterler",
+    "traditionalStandard": "Geleneksel standart",
+    "stdOpenCC": "OpenCC standart",
+    "stdTaiwan": "Tayvan",
+    "stdTaiwanPhrase": "Tayvan + terimler",
+    "stdHongKong": "Hong Kong",
+    "stdHongKongPhrase": "Hong Kong + terimler",
+    "swapLanguages": "Kaynak ve hedefi değiştir",
+    "resultEmptyHint": "Aşağıdan bir yön seçin — sonuçlar karşılaştırma için yan yana görünür",
+    "diffChangesCount": "{count} değişiklik ({chars} karakter)",
+    "diffNoChanges": "Karakter değişikliği algılanmadı",
+    "diffSkippedLarge": "Uzun metin — fark vurgulama atlandı",
+    "viewEdit": "Düzenle",
+    "viewDiff": "Farkları vurgula"
   },
   "ProtectedRuleManager": {
     "drawerTitle": "Özel Değiştirme Kuralları",
@@ -444,7 +486,6 @@
   },
   "NotFound": {
     "title": "Sayfa Bulunamadı",
-    "description": "Ziyaret ettiğiniz sayfa mevcut değil veya taşınmış.",
-    "goHome": "Ana Sayfaya Dön"
+    "description": "Ziyaret ettiğiniz sayfa mevcut değil veya taşınmış."
   }
 }

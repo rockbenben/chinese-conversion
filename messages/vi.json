@@ -12,16 +12,30 @@
     "fileReadFailed": "Đọc tệp thất bại",
     "unrecognizedLangCodes": "Mã ngôn ngữ không nhận dạng được: {codes}",
     "ignoredLangCodes": "Đã bỏ qua các mã ngôn ngữ không nhận dạng được: {codes}",
+    "ignoredSourceLangCodes": "Đã bỏ qua các mã ngôn ngữ đích trùng với ngôn ngữ nguồn: {codes}",
     "partialExportFailed": "Xuất một số ngôn ngữ thất bại: {items}",
     "userGuide": "Hướng Dẫn Sử Dụng",
-    "apiKeyPrivacy": "Chỉ được lưu trong trình duyệt này, không bao giờ đồng bộ lên máy chủ.",
+    "apiKeyPrivacy": "Khóa được lưu trong trình duyệt này và gửi đến dịch vụ đã chọn. Nếu dùng máy chủ trung chuyển, máy chủ đó cũng nhận khóa và văn bản.",
     "dragAndDropText": "Nhấp hoặc kéo tệp vào đây để tải lên",
+    "dropFilesHere": "Thả tệp vào đây",
+    "uploadFile": "Tải lên",
     "supportedFormats": "Định dạng hỗ trợ:",
+    "unsupportedFileFormat": "Định dạng tệp không được hỗ trợ: {files} (định dạng hỗ trợ: {formats})",
     "configuration": "Cấu hình",
     "operation": "Thao tác",
     "optional": "Tùy chọn",
     "pleaseWait": "Vui lòng đợi...",
-    "pasteUploadContent": "Hoặc nhập/dán văn bản vào đây",
+    "batchProcessing": "Đang xử lý {current}/{total}: {fileName}",
+    "batchResult": "Đã xử lý xong lô. Đã xuất {exported}/{total} tệp.",
+    "browserDownloadRequested": "Đã gửi tới trình duyệt để tải xuống: {fileName}",
+    "emptyResult": "Đã xử lý xong. Kết quả trống.",
+    "loadExample": "Tải ví dụ",
+    "fileEncoding": "Bảng mã tệp",
+    "resetDefaults": "Khôi phục mặc định",
+    "selectPreset": "Chọn cài đặt sẵn",
+    "lineCount": "{count} dòng",
+    "apiKey": "Khóa API",
+    "pasteUploadContent": "Nhập hoặc dán văn bản, hoặc kéo thả tệp vào đây",
     "example": "Ví dụ",
     "sourceLanguage": "Ngôn ngữ nguồn",
     "targetLanguage": "Ngôn ngữ đích",
@@ -77,7 +91,7 @@
     "sameLanguageTarget": "Ngôn ngữ nguồn và đích giống nhau; đích tự động điều chỉnh thành",
     "sameLanguageSource": "Ngôn ngữ nguồn và đích giống nhau; nguồn tự động điều chỉnh thành",
     "enterApiKey": "Nhập khóa API hoặc chuyển sang API Miễn phí.",
-    "enterApiUrl": "Vui lòng cấu hình URL API trong \"Thêm cài đặt Provider\".",
+    "enterApiUrl": "Vui lòng cấu hình URL API trong \"Cài đặt dịch vụ dịch thuật\".",
     "serviceUnavailable": "Tạm thời không thể kết nối {service} — hãy kiểm tra mạng và địa chỉ dịch vụ, thử lại sau hoặc chuyển sang dịch vụ dịch khác.",
     "serviceUnavailableSwitched": "Tạm thời không thể kết nối {service} — đã tự động chuyển sang {fallback}. Hãy kiểm tra rồi chọn lại trong cài đặt nếu bạn muốn tiếp tục dùng.",
     "noFileUploaded": "Vui lòng tải tệp lên trước.",
@@ -85,13 +99,15 @@
     "noSourceText": "Vui lòng nhập hoặc dán văn bản.",
     "textExtracted": "Đã trích xuất văn bản, ",
     "sourceArea": "Khu vực đầu vào",
-    "resultArea": "Khu vực kết quả",
     "translationMode": "Chế độ dịch",
     "textProcessed": "Xử lý hoàn tất",
     "updateCount": "Mục đã cập nhật",
     "startProcess": "Bắt đầu",
     "result": "Kết quả",
     "exportSettingTooltip": "Xuất cấu hình ra tệp",
+    "exportSettingsShare": "Xuất cài đặt để chia sẻ",
+    "exportSettingsBackup": "Sao lưu kèm thông tin xác thực",
+    "exportSettingsBackupWarning": "Tệp này chứa khóa API và cài đặt kết nối dưới dạng văn bản thuần. Hãy giữ tệp ở nơi riêng tư.",
     "importSettingTooltip": "Nhập cấu hình từ tệp",
     "exportSettingSuccess": "Đã xuất cài đặt",
     "exportSettingError": "Xuất thất bại, vui lòng thử lại",
@@ -102,6 +118,13 @@
     "removeCharsAfterTranslationTooltip": "Tự động xóa các ký tự được chỉ định sau khi dịch (phân tách bằng dấu cách)",
     "search": "Tìm kiếm",
     "noMatches": "Không có công cụ phù hợp",
+    "selectAllSupported": "Chọn tất cả ngôn ngữ được hỗ trợ ({count})",
+    "zipMultiLanguage": "Tải xuống dưới dạng một ZIP",
+    "zipMultiLanguageTooltip": "Ở chế độ đa ngôn ngữ, gói tất cả bản dịch của tệp này vào một ZIP. Tránh việc trình duyệt chặn một loạt lượt tải riêng lẻ; mỗi tệp nguồn một ZIP.",
+    "zipExported": "Đã xuất ZIP: {fileName} ({count} tệp)",
+    "zipExportedToFolder": "Đã lưu vào {dir}: {fileName} (ZIP, {count} tệp)",
+    "zipTooLarge": "Đầu ra ước tính khoảng {size} MB, vượt giới hạn đóng gói {limit} MB — sẽ tải từng tệp riêng lẻ. Trình duyệt có thể chặn nhiều lượt tải xuống; hãy cho phép tải nhiều tệp cho trang này hoặc đặt thư mục xuất.",
+    "zipExportFailed": "Xuất ZIP thất bại, và lưu từng tệp cũng thất bại: {error}",
     "clearAll": "Xóa tất cả",
     "cancel": "Hủy",
     "apply": "Áp dụng",
@@ -115,7 +138,7 @@
     "requestTimeoutSec": "Thời gian chờ",
     "requestTimeoutSecTooltip": "Thời gian chờ tối đa mỗi yêu cầu (giây). LLM suy nghĩ mất nhiều thời gian hơn; khuyến nghị 180 giây trở lên.",
     "customExportFilename": "Mẫu tên tệp xuất",
-    "customExportFilenameTooltip": "'{'name'}' = tên tệp gốc, '{'lang'}' = ngôn ngữ, '{'ext'}' = phần mở rộng, '{'date'}' = ngày, '{'time'}' = thời gian; ở chế độ đa ngôn ngữ, '{'lang'}' được thêm tự động để tránh trùng tên",
+    "customExportFilenameTooltip": "'{'name'}' = tên tệp gốc, '{'lang'}' = mã ngôn ngữ, '{'langName'}' = tên ngôn ngữ (dấu cách và dấu ngoặc được thay bằng dấu gạch dưới), '{'ext'}' = phần mở rộng, '{'date'}' = ngày, '{'time'}' = thời gian; ở chế độ đa ngôn ngữ, '{'lang'}' được thêm tự động để tránh trùng tên. Tên ngôn ngữ không phải mã ISO nên máy chủ phương tiện có thể không tự nhận diện được ngôn ngữ — hãy dùng '{'lang'}' khi cần.",
     "partialFailureTitle": "{count} dòng dịch thất bại",
     "partialFailureDesc": "Các dòng đó vẫn giữ nguyên văn bản gốc nên cấu trúc tệp còn nguyên vẹn. Thử lại chỉ gửi lại chúng, phần còn lại lấy từ bộ nhớ đệm.",
     "partialFailureWhy": "Hay gặp ở dịch vụ miễn phí và tự dựng — thường không phải do cấu hình của bạn.",
@@ -135,7 +158,7 @@
     "apiStatusFailed": "Kết nối thất bại",
     "apiStatusTimeout": "Hết thời gian kết nối",
     "testConnection": "Kiểm tra kết nối",
-    "moreProviderSettings": "Thêm cài đặt Provider",
+    "translationServiceSettings": "Cài đặt dịch vụ dịch thuật",
     "format": "Định dạng",
     "formatTooltip": "Định dạng: xóa dòng trống và khoảng trắng đầu/cuối",
     "resultToSource": "Kết quả ➔ Nguồn",
@@ -178,14 +201,12 @@
     "errorHint429": "Vượt quá giới hạn yêu cầu, vui lòng thử lại sau",
     "errorHint456": "Đã hết hạn mức dịch của kỳ này",
     "errorHint5xx": "Lỗi máy chủ, vui lòng thử lại sau",
-    "errorHintRelay": "Lỗi mạng (có thể do CORS) — hãy bật \"Chuyển tiếp API\" trong \"Thêm cài đặt Provider\"",
-    "errorHintRelay403": "API trả về 403 Forbidden — hãy bật \"Chuyển tiếp API\" trong \"Thêm cài đặt Provider\"",
+    "errorHintRelay": "Lỗi mạng (có thể do CORS) — hãy bật \"Chuyển tiếp API\" trong \"Cài đặt dịch vụ dịch thuật\"",
+    "errorHintRelay403": "API trả về 403 Forbidden — hãy bật \"Chuyển tiếp API\" trong \"Cài đặt dịch vụ dịch thuật\"",
     "errorHintCors": "Không thể kết nối tới địa chỉ này — hãy kiểm tra địa chỉ và xem dịch vụ có cho phép yêu cầu khác nguồn (CORS) hay không. Cổng tự dựng và mô hình cục bộ phải tự bật, hoặc dùng Chuyển tiếp API của riêng bạn",
     "errorHintGeminiKey": "Không thể kết nối Gemini: hãy kiểm tra mạng trước (một số mạng không thể truy cập trực tiếp dịch vụ Google). Nếu mạng bình thường, từ 19/06/2026 Google từ chối các API key không giới hạn — hãy tạo lại key trong AI Studio (mặc định đã giới hạn) hoặc thêm giới hạn Gemini API cho key cũ trong Google Cloud Console",
     "rateLimitCooldown": "Đạt giới hạn yêu cầu — tạm dừng một lát rồi tự động thử lại",
     "faqHeading": "Câu hỏi thường gặp",
-    "homeIndexEyebrow": "Mục lục",
-    "homeCategoryEyebrow": "{n} danh mục",
     "openNavigation": "Mở điều hướng",
     "goHome": "Về trang chủ",
     "primaryNav": "Điều hướng chính",
@@ -197,16 +218,33 @@
     "selectLanguage": "Chọn ngôn ngữ",
     "noMatchFound": "Không có kết quả",
     "backToTop": "Lên đầu trang",
-    "exportOptions": "Tùy chọn xuất"
+    "exportOptions": "Tùy chọn xuất",
+    "searchToolsPlaceholder": "Tìm công cụ hoặc định dạng (SRT, Markdown, JSON)...",
+    "quickJump": "Chuyển nhanh",
+    "recentTools": "Dùng gần đây",
+    "pinnedTools": "Đã ghim",
+    "pinTool": "Ghim công cụ",
+    "unpinTool": "Bỏ ghim",
+    "featuredTranslation": "Dịch thuật bằng AI",
+    "trustOpenSource": "Miễn phí & mã nguồn mở",
+    "trustLocalFirst": "Xử lý cục bộ trên trình duyệt",
+    "trustMultiEngine": "30+ mô hình AI",
+    "footerTagline": "Miễn phí & mã nguồn mở · Mọi xử lý diễn ra cục bộ trên trình duyệt",
+    "commandPaletteHint": "↑↓ Chọn · Enter Mở · Esc Đóng",
+    "progressProbing": "Đang kiểm tra kết nối…",
+    "progressRateLimited": "Đạt giới hạn tốc độ, đang tạm dừng…",
+    "resumeTranslation": "Tiếp tục dịch",
+    "retranslate": "Dịch lại",
+    "batchFilesExported": "Đã xuất {count} tệp"
   },
   "tools": {
     "subtitleTranslator": {
       "title": "Trình Dịch Phụ Đề",
-      "description": "Dịch hàng loạt SRT, ASS, SSA, VTT, SBV, LRC. 120+ ngôn ngữ."
+      "description": "Dịch hàng loạt SRT, ASS, SSA, VTT, SBV, LRC. 130+ ngôn ngữ."
     },
     "jsonTranslate": {
       "title": "Trình Dịch JSON i18n",
-      "description": "Dịch tệp ngôn ngữ i18n hàng loạt, với đối sánh JSONPath và ánh xạ khóa"
+      "description": "Dịch tệp ngôn ngữ i18n hàng loạt, với đối sánh JSONPath và ánh xạ trường"
     },
     "mdTranslator": {
       "title": "Trình Dịch Markdown",
@@ -227,10 +265,6 @@
           "a": "Có. Khác với các công cụ thông thường chỉ cho phép sao chép dán, công cụ này được tối ưu cho tệp văn bản: hỗ trợ kéo thả hoặc tải lên TXT, Markdown (.md), JSON và tệp phụ đề (SRT, VTT). Hỗ trợ cả xử lý tệp đơn và tải lên, chuyển đổi và tải xuống hàng loạt."
         },
         {
-          "q": "Khi tải lên tiểu thuyết hoặc tệp văn bản lớn để chuyển đổi, có bị giới hạn số lượng từ hoặc kích thước không?",
-          "a": "Hoàn toàn không có giới hạn về số từ hay kích thước tệp. Nhờ công cụ OpenCC hiệu năng cao chạy cục bộ trong trình duyệt, các tiểu thuyết dài hàng trăm nghìn chữ hoặc tài liệu kỹ thuật lớn đều được chuyển đổi xong trong vài giây."
-        },
-        {
           "q": "Công cụ chuyển đổi Giản thể - Phồn thể trực tuyến nào tốt và chính xác nhất?",
           "a": "Chúng tôi khuyên dùng công cụ này. Dựa trên bộ chuyển đổi OpenCC, hỗ trợ chuyển đổi qua lại giữa Giản thể↔Phồn thể Đài Loan↔Hồng Kông↔Shinjitai Nhật Bản. Hỗ trợ tải tệp, chuyển đổi chính xác từ vựng địa phương (như 内存↔記憶體, 视频↔影片) và từ điển bảo vệ, chạy 100% cục bộ an toàn."
         },
@@ -241,10 +275,6 @@
         {
           "q": "Sau khi định dạng tiểu thuyết tiếng Trung giản thể, tôi muốn chuyển sang phồn thể, chia chương và xóa quảng cáo thì có quy trình nào hoàn chỉnh không?",
           "a": "Khuyên dùng kết hợp với [Trình định dạng tiểu thuyết](../novel-processor): dùng nó trước để sửa ngắt dòng, tiêu đề chương và quảng cáo trong tệp TXT, sau đó tải lên đây để chuyển đổi Giản-Phồn. Cả hai dùng chung quy tắc thay thế tùy chỉnh để bảo vệ tên riêng. Nếu cần regex trích xuất, kết hợp thêm với [Hộp công cụ văn bản](../text-toolbox)."
-        },
-        {
-          "q": "Chuyển đổi Giản thể - Phồn thể có làm lộ tệp hoặc văn bản riêng tư của tôi không?",
-          "a": "Tuyệt đối không. Toàn bộ quá trình đọc tệp, tra cứu từ điển OpenCC và xuất dữ liệu đều diễn ra trong sandbox cục bộ của trình duyệt. Không có dữ liệu nào được gửi lên máy chủ. Bạn có thể yên tâm xử lý tài liệu mật."
         },
         {
           "q": "Tệp chuyển đổi có được lưu lại không?",
@@ -273,7 +303,7 @@
     },
     "dataBatch": {
       "title": "Xử lý dữ liệu hàng loạt",
-      "description": "Xử lý dữ liệu Excel hàng loạt — loại bỏ trùng, trích xuất cột, hợp nhất văn bản, quy tắc nối tiếp"
+      "description": "Dán dữ liệu bảng để loại bỏ mục trùng dựa trên hai cột đầu và trích xuất cột thứ ba. Nếu cột thứ hai có giá trị Approved, cột thứ ba cũng được dùng để xác định mục trùng."
     },
     "textJoiner": {
       "title": "Công Cụ Ghép Văn Bản",
@@ -292,7 +322,7 @@
       "description": "Ánh xạ và di chuyển giá trị với JSONPath"
     },
     "jsonValueSwapper": {
-      "title": "Trình hoán đổi Giá trị JSON",
+      "title": "Trình hoán đổi Giá trị Trường JSON",
       "description": "Hoán đổi giá trị hai trường bằng một cú nhấp chuột"
     },
     "jsonNodeInserter": {
@@ -321,7 +351,7 @@
     },
     "braceExpander": {
       "title": "Trình mở rộng dấu ngoặc nhọn",
-      "description": "Mở rộng một mẫu thành danh sách đầy đủ, cú pháp ngoặc của bash"
+      "description": "Mở rộng một mẫu thành danh sách đầy đủ, tương thích với khai triển ngoặc nhọn của Bash"
     }
   },
   "navigation": {
@@ -343,7 +373,7 @@
     "title": "ToolsByAI - Bộ Công Cụ Dịch Thuật & Dữ Liệu AI Online",
     "description": "ToolsByAI: 20 công cụ mã nguồn mở miễn phí cho dịch phụ đề, Markdown, JSON i18n và xử lý văn bản/JSON. 30+ engine AI.",
     "homeTitle": "Bộ ToolsByAI",
-    "homeDescription": "20 công cụ cho dịch, văn bản, JSON và chuyển đổi dữ liệu. Tăng cường hiệu quả cho nhà phát triển và người sáng tạo.",
+    "homeDescription": "Xử lý văn bản và tệp hàng loạt để tiết kiệm thời gian chỉnh từng dòng và sao chép, dán nhiều lần.",
     "ogTitle": "ToolsByAI - Bộ Công Cụ Dịch Thuật & Dữ Liệu AI Online",
     "ogDescription": "ToolsByAI: 20 công cụ mã nguồn mở miễn phí cho dịch phụ đề, Markdown, JSON i18n và xử lý văn bản/JSON. 30+ engine AI."
   },
@@ -354,11 +384,10 @@
     "failure": "Sao chép thất bại, vui lòng sao chép thủ công"
   },
   "ChineseConversion": {
-    "description1": "Hỗ trợ tải lên trực tiếp tệp TXT, Markdown, JSON hoặc xử lý hàng loạt khối lượng văn bản lớn ngoại tuyến trong trình duyệt — không gửi lên máy chủ để bảo đảm quyền riêng tư tuyệt đối. Chuyển đổi chính xác giữa Giản thể, Phồn thể (Đài Loan/Hồng Kông) và Shinjitai Nhật Bản với khả năng thích ứng từ ngữ địa phương, xuất tệp trực tiếp và từ điển bảo vệ.",
-    "description2": "Ví dụ: Giản thể 自行车 → Phồn thể Đài Loan 腳踏車, 视频 → 影片, 内存 → 記憶體 — khác biệt từ vựng vùng miền được chuyển đổi tự động. Nếu có câu hỏi hoặc đề xuất, vui lòng liên hệ qua cộng đồng hoặc trang phản hồi.",
+    "description1": "Chuyển đổi hàng loạt văn bản hoặc tệp giữa tiếng Trung giản thể, tiếng Trung phồn thể (Đài Loan hoặc Hồng Kông) và chữ Nhật shinjitai.",
+    "description2": "Toàn bộ quá trình chuyển đổi diễn ra trên thiết bị.",
     "conversionSettings": "Cài đặt chuyển đổi",
     "phraseConversionTooltip": "Đồng thời chuyển đổi từ vựng thông dụng của vùng Đài Loan (ví dụ: 视频↔影片、幼儿园↔幼稚園)",
-    "phraseConversion": "Chuyển đổi từ vựng theo vùng",
     "smartLineBreakTooltip": "Tự động gộp các đoạn văn bị ngắt, tối ưu hóa bố cục",
     "directExportTooltip": "Tải file ngay sau khi chuyển đổi hoàn tất, bỏ qua bước xem trước",
     "customLanguage": "Ngôn ngữ tùy chỉnh",
@@ -375,7 +404,20 @@
     "langHongKong": "Phồn thể (Hồng Kông)",
     "langHongKongPhrase": "Phồn thể (Hồng Kông) kèm chuyển đổi từ vựng",
     "langOpenCC": "Phồn thể (OpenCC)",
-    "langJapanese": "Chữ Nhật mới"
+    "langJapanese": "Chữ Nhật mới",
+    "traditionalStandard": "Chuẩn phồn thể",
+    "stdOpenCC": "Chuẩn OpenCC",
+    "stdTaiwan": "Đài Loan",
+    "stdTaiwanPhrase": "Đài Loan + từ vựng",
+    "stdHongKong": "Hồng Kông",
+    "stdHongKongPhrase": "Hồng Kông + từ vựng",
+    "swapLanguages": "Đổi nguồn và đích",
+    "resultEmptyHint": "Chọn hướng chuyển đổi ở dưới — kết quả hiển thị song song để dễ đối chiếu",
+    "diffChangesCount": "Đã chuyển {count} chỗ ({chars} ký tự)",
+    "diffNoChanges": "Không phát hiện thay đổi ký tự",
+    "diffSkippedLarge": "Văn bản dài — đã bỏ qua tô sáng khác biệt",
+    "viewEdit": "Chỉnh sửa",
+    "viewDiff": "Tô sáng khác biệt"
   },
   "ProtectedRuleManager": {
     "drawerTitle": "Quy tắc thay thế tùy chỉnh",
@@ -444,7 +486,6 @@
   },
   "NotFound": {
     "title": "Không tìm thấy trang",
-    "description": "Trang bạn truy cập không tồn tại hoặc đã được di chuyển.",
-    "goHome": "Về trang chủ"
+    "description": "Trang bạn truy cập không tồn tại hoặc đã được di chuyển."
   }
 }

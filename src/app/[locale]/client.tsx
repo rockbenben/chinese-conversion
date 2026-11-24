@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ProfileOutlined } from "@ant-design/icons";
+import { RetweetOutlined } from "@ant-design/icons";
 import { useTranslations, useLocale } from "next-intl";
 import { getDocUrl } from "@/app/utils";
 import ToolPage from "@/app/components/styled/ToolPage";
@@ -13,7 +13,7 @@ const ClientPage = () => {
   const userGuideUrl = getDocUrl("guide/text/chinese-conversion.html", locale);
 
   return (
-    <ToolPage showExportFolder icon={<ProfileOutlined />} toolKey="chineseConversion" description={`${t("description1")} ${t("description2")}`} guideUrl={userGuideUrl}>
+    <ToolPage showExportFolder icon={<RetweetOutlined />} toolKey="chineseConversion" description={`${t("description1")} ${t("description2")}`} guideUrl={userGuideUrl}>
       <ChineseConversion />
     </ToolPage>
   );

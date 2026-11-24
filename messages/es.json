@@ -12,16 +12,30 @@
     "fileReadFailed": "No se pudo leer el archivo",
     "unrecognizedLangCodes": "Códigos de idioma no reconocidos: {codes}",
     "ignoredLangCodes": "Se ignoraron códigos de idioma no reconocidos: {codes}",
+    "ignoredSourceLangCodes": "Se ignoraron códigos de idioma destino iguales al idioma de origen: {codes}",
     "partialExportFailed": "No se pudieron exportar algunos idiomas: {items}",
     "userGuide": "Guía de Usuario",
-    "apiKeyPrivacy": "Se guarda solo en este navegador; nunca se sincroniza con un servidor.",
+    "apiKeyPrivacy": "Se guarda en este navegador y se envía al servicio elegido. Si se usa un proxy integrado o personalizado, este recibe la clave y el texto.",
     "dragAndDropText": "Haz clic o arrastra un archivo aquí para subir",
+    "dropFilesHere": "Suelta los archivos aquí",
+    "uploadFile": "Subir",
     "supportedFormats": "Formatos soportados:",
+    "unsupportedFileFormat": "Formato de archivo no compatible: {files} (compatibles: {formats})",
     "configuration": "Configuración",
     "operation": "Operación",
     "optional": "Opcional",
     "pleaseWait": "Por favor espera...",
-    "pasteUploadContent": "O escribe/pega texto aquí",
+    "batchProcessing": "Procesando {current}/{total}: {fileName}",
+    "batchResult": "Lote completado. Se generaron {exported} de {total} archivos.",
+    "browserDownloadRequested": "Enviado al navegador para descargar: {fileName}",
+    "emptyResult": "Procesamiento completado. El resultado está vacío.",
+    "loadExample": "Cargar Ejemplo",
+    "fileEncoding": "Codificación del archivo",
+    "resetDefaults": "Restaurar Predeterminados",
+    "selectPreset": "Seleccionar preset",
+    "lineCount": "{count} líneas",
+    "apiKey": "Clave de API",
+    "pasteUploadContent": "Escribe o pega texto, o arrastra y suelta archivos aquí",
     "example": "Ejemplo",
     "sourceLanguage": "Idioma Origen",
     "targetLanguage": "Idioma Destino",
@@ -81,7 +95,7 @@
     "sameLanguageTarget": "Idiomas origen y destino iguales; destino ajustado automáticamente a",
     "sameLanguageSource": "Idiomas origen y destino iguales; origen ajustado automáticamente a",
     "enterApiKey": "Introduce clave API o cambia a API Gratuita.",
-    "enterApiUrl": "Por favor, configura la URL de API en «Más ajustes del Provider».",
+    "enterApiUrl": "Por favor, configura la URL de API en «Ajustes del servicio de traducción».",
     "serviceUnavailable": "{service} no está disponible temporalmente: comprueba la red y la dirección del servicio, inténtalo más tarde o cambia a otro servicio de traducción.",
     "serviceUnavailableSwitched": "{service} no está disponible temporalmente: se cambió automáticamente a {fallback}. Compruébalo y vuelve a seleccionarlo en los ajustes si quieres seguir usándolo.",
     "noFileUploaded": "Por favor sube un archivo primero.",
@@ -89,7 +103,6 @@
     "noSourceText": "Por favor introduce o pega texto.",
     "textExtracted": "Texto extraído, ",
     "sourceArea": "Área Entrada",
-    "resultArea": "Área Resultado",
     "translationMode": "Modo Traducción",
     "textProcessed": "Procesamiento Completo",
     "updateCount": "Entradas actualizadas",
@@ -105,6 +118,9 @@
     "replaceText": "Reemplazar Texto",
     "generateJson": "Generar JSON",
     "exportSettingTooltip": "Exportar configuración a archivo",
+    "exportSettingsShare": "Exportar ajustes para compartir",
+    "exportSettingsBackup": "Copia con credenciales",
+    "exportSettingsBackupWarning": "Este archivo contiene claves API y ajustes de conexión en texto plano. Guárdelo en un lugar privado.",
     "importSettingTooltip": "Importar configuración desde archivo",
     "exportSettingSuccess": "Ajustes exportados",
     "exportSettingError": "Fallo al exportar, reintenta",
@@ -115,6 +131,13 @@
     "removeCharsAfterTranslationTooltip": "Eliminar automáticamente caracteres especificados tras traducir (separar con espacios)",
     "search": "Buscar",
     "noMatches": "Sin herramientas coincidentes",
+    "selectAllSupported": "Seleccionar todas las disponibles ({count})",
+    "zipMultiLanguage": "Descargar en un ZIP",
+    "zipMultiLanguageTooltip": "En modo multiidioma, empaqueta todas las traducciones de este archivo en un ZIP. Evita que el navegador bloquee una serie de descargas separadas; un ZIP por archivo de origen.",
+    "zipExported": "ZIP exportado: {fileName} ({count} archivos)",
+    "zipExportedToFolder": "Guardado en {dir}: {fileName} (ZIP, {count} archivos)",
+    "zipTooLarge": "El resultado estimado es de unos {size} MB, por encima del límite de {limit} MB para empaquetar; se descargan los archivos por separado. Tu navegador puede bloquear las descargas múltiples; permítelas para esta página o define una carpeta de exportación.",
+    "zipExportFailed": "Falló la exportación ZIP y también el guardado individual de los archivos: {error}",
     "clearAll": "Limpiar todo",
     "cancel": "Cancelar",
     "apply": "Aplicar",
@@ -128,7 +151,7 @@
     "requestTimeoutSec": "Tiempo de espera",
     "requestTimeoutSecTooltip": "Espera máxima por solicitud (segundos). El pensamiento de LLM tarda más; se recomiendan 180 s o más.",
     "customExportFilename": "Patrón de nombre de archivo",
-    "customExportFilenameTooltip": "'{'name'}' = nombre original, '{'lang'}' = idioma, '{'ext'}' = extensión, '{'date'}' = fecha, '{'time'}' = hora; en modo multiidioma se agrega '{'lang'}' automáticamente para evitar conflictos de nombres",
+    "customExportFilenameTooltip": "'{'name'}' = nombre original, '{'lang'}' = código de idioma, '{'langName'}' = nombre del idioma (los espacios y paréntesis se convierten en guiones bajos), '{'ext'}' = extensión, '{'date'}' = fecha, '{'time'}' = hora; en modo multiidioma se agrega '{'lang'}' automáticamente para evitar conflictos de nombres. Los nombres de idioma no son códigos ISO, así que los servidores multimedia podrían no detectar el idioma: usa '{'lang'}' cuando eso importe.",
     "partialFailureTitle": "{count} línea(s) fallaron",
     "partialFailureDesc": "Esas líneas conservan el texto original, así que la estructura del archivo está intacta. Reintentar solo las reenvía; el resto sale de la caché.",
     "partialFailureWhy": "Habitual en servicios gratuitos y autoalojados; casi nunca es tu configuración.",
@@ -148,7 +171,7 @@
     "apiStatusFailed": "Fallo de conexión",
     "apiStatusTimeout": "Tiempo de conexión agotado",
     "testConnection": "Probar conexión",
-    "moreProviderSettings": "Más ajustes del Provider",
+    "translationServiceSettings": "Ajustes del servicio de traducción",
     "networkUnavailable": "El servicio de traducción está temporalmente inaccesible — podría ser un problema de red o el servicio está teniendo un percance. Inténtalo de nuevo más tarde o cambia a otro servicio de traducción.",
     "translationTimeout": "La solicitud de traducción agotó el tiempo de espera — podría ser una red lenta o el servicio está tardando demasiado en responder. Inténtalo de nuevo más tarde o cambia a otro servicio de traducción.",
     "translationTimeoutLocal": "Se agotó el tiempo de espera de la traducción con el modelo local. Causas habituales: la concurrencia supera las ranuras paralelas de tu servidor local y las solicitudes esperan en cola hasta agotar el tiempo; o el modelo se queda en un bucle repetitivo (normalmente por un idioma de origen incorrecto). Reduce «Parámetros de llamada → Líneas simultáneas» en este servicio o aumenta «Ajustes Avanzados → Tiempo de espera», y comprueba que el idioma de origen coincida con el texto real.",
@@ -178,14 +201,12 @@
     "errorHint429": "Límite de solicitudes superado, inténtalo más tarde",
     "errorHint456": "Cuota de traducción agotada para este período",
     "errorHint5xx": "Error del servidor, inténtelo más tarde",
-    "errorHintRelay": "Error de red (posiblemente CORS): active \"Relé API\" en «Más ajustes del Provider»",
-    "errorHintRelay403": "La API devolvió 403 Forbidden: active \"Relé API\" en «Más ajustes del Provider»",
+    "errorHintRelay": "Error de red (posiblemente CORS): active \"Relé API\" en «Ajustes del servicio de traducción»",
+    "errorHintRelay403": "La API devolvió 403 Forbidden: active \"Relé API\" en «Ajustes del servicio de traducción»",
     "errorHintCors": "No se puede conectar con esta dirección: compruebe la dirección y que el servicio permita solicitudes de origen cruzado (CORS). Las pasarelas autoalojadas y los modelos locales deben habilitarlo, o use su propio Relé API",
     "errorHintGeminiKey": "No se puede conectar con Gemini: compruebe primero su red (algunas redes no pueden acceder directamente a los servicios de Google). Si la red funciona, desde el 19 de junio de 2026 Google rechaza las claves API sin restricciones — regenere su clave en AI Studio (restringida por defecto) o añada una restricción de Gemini API a la clave antigua en la consola de Google Cloud",
     "rateLimitCooldown": "Límite de solicitudes alcanzado — pausa breve, se reintentará automáticamente",
     "faqHeading": "Preguntas frecuentes",
-    "homeIndexEyebrow": "Índice",
-    "homeCategoryEyebrow": "{n} categorías",
     "openNavigation": "Abrir navegación",
     "goHome": "Ir a la página de inicio",
     "primaryNav": "Navegación principal",
@@ -197,16 +218,33 @@
     "selectLanguage": "Seleccionar idioma",
     "noMatchFound": "Sin resultados",
     "backToTop": "Volver arriba",
-    "exportOptions": "Opciones de exportación"
+    "exportOptions": "Opciones de exportación",
+    "searchToolsPlaceholder": "Buscar herramientas o formatos (SRT, Markdown, JSON)...",
+    "quickJump": "Acceso rápido",
+    "recentTools": "Usadas recientemente",
+    "pinnedTools": "Fijadas",
+    "pinTool": "Fijar herramienta",
+    "unpinTool": "Desfijar herramienta",
+    "featuredTranslation": "Traducción con IA",
+    "trustOpenSource": "Gratis y de código abierto",
+    "trustLocalFirst": "Procesamiento local en el navegador",
+    "trustMultiEngine": "Más de 30 motores de IA",
+    "footerTagline": "Gratis y de código abierto · Procesamiento local en tu navegador",
+    "commandPaletteHint": "↑↓ Navegar · Enter Abrir · Esc Cerrar",
+    "progressProbing": "Comprobando conexión…",
+    "progressRateLimited": "Límite alcanzado, pausando…",
+    "resumeTranslation": "Reanudar traducción",
+    "retranslate": "Traducir de nuevo",
+    "batchFilesExported": "{count} archivos exportados"
   },
   "tools": {
     "subtitleTranslator": {
       "title": "Traductor Subtítulos",
-      "description": "Traducción por lote SRT, ASS, SSA, VTT, SBV, LRC. 120+ idiomas."
+      "description": "Traducción por lote SRT, ASS, SSA, VTT, SBV, LRC. 130+ idiomas."
     },
     "jsonTranslate": {
       "title": "Traductor JSON i18n",
-      "description": "Traducción por lote de archivos de idioma i18n, con coincidencia JSONPath y mapeo de claves"
+      "description": "Traducción por lote de archivos de idioma i18n, con coincidencia JSONPath y mapeo de campos"
     },
     "mdTranslator": {
       "title": "Traductor Markdown",
@@ -227,10 +265,6 @@
           "a": "Sí. A diferencia de la mayoría de herramientas en línea limitadas a pegar texto, esta herramienta está diseñada para procesar archivos. Puedes arrastrar y soltar o subir archivos TXT, Markdown (.md), JSON y subtítulos (SRT, VTT). Admite procesamiento de archivos individuales o por lotes con conversión en un clic y descarga directa."
         },
         {
-          "q": "¿Existen límites de tamaño o palabras al subir novelas o archivos grandes?",
-          "a": "Sin límites de palabras ni tamaño. La conversión funciona mediante el motor OpenCC local de alto rendimiento en tu navegador, procesando cientos de miles de palabras en segundos."
-        },
-        {
           "q": "¿Cuál es la mejor herramienta online para convertir de simplificado a tradicional?",
           "a": "Esta herramienta funciona con el motor OpenCC y admite simplificado ↔ tradicional Taiwán ↔ tradicional Hong Kong ↔ caracteres japoneses modernos, funcionando completamente en local en tu navegador: precisa y segura para la privacidad."
         },
@@ -241,10 +275,6 @@
         {
           "q": "Si necesito corregir el formato de una novela en chino simplificado antes de convertirla, ¿qué herramienta se combina con esta?",
           "a": "Usa primero el [Formateador de novelas](../novel-processor) para corregir saltos de línea, títulos de capítulos y eliminar publicidad de archivos TXT de novelas web, y luego ejecuta este convertidor para el paso Simplificado/Tradicional. Ambas herramientas comparten el mismo formato de diccionario de palabras protegidas, preservando nombres propios de principio a fin. Para reemplazos masivos con regex o filtrado adicional, conéctalo con la [Caja de herramientas de texto](../text-toolbox)."
-        },
-        {
-          "q": "¿La conversión de chino expone mis archivos o el contenido de mi texto?",
-          "a": "No. Todo el procesamiento se realiza íntegramente en el entorno local de tu navegador; los archivos y el texto nunca se envían a ningún servidor."
         },
         {
           "q": "¿Se guarda el texto convertido en algún sitio?",
@@ -273,7 +303,7 @@
     },
     "dataBatch": {
       "title": "Procesador de datos por lotes",
-      "description": "Procesamiento por lotes de datos Excel — deduplicación, extracción por columnas, fusión, reglas encadenadas"
+      "description": "Pega los datos de una tabla para eliminar duplicados según las dos primeras columnas y extraer la tercera. Si la segunda columna contiene Approved, la tercera también se tiene en cuenta al eliminar duplicados."
     },
     "textJoiner": {
       "title": "Unificador de Texto",
@@ -292,7 +322,7 @@
       "description": "Mapeo y migración de valores con JSONPath"
     },
     "jsonValueSwapper": {
-      "title": "Intercambiador Valor JSON",
+      "title": "Intercambiador de Valores de Campos JSON",
       "description": "Intercambiar valores de dos campos en un clic"
     },
     "jsonNodeInserter": {
@@ -321,7 +351,7 @@
     },
     "braceExpander": {
       "title": "Expansor de llaves",
-      "description": "Expande una plantilla en una lista completa, sintaxis de bash"
+      "description": "Expande una plantilla en una lista completa, compatible con la expansión de llaves de Bash"
     }
   },
   "navigation": {
@@ -343,7 +373,7 @@
     "title": "ToolsByAI | Herramientas de Traducción y Dev con IA",
     "description": "ToolsByAI: 20 herramientas open source para traducir subtítulos, Markdown y JSON i18n. Sin instalación, en el navegador.",
     "homeTitle": "Suite ToolsByAI",
-    "homeDescription": "20 herramientas para traducción, texto, JSON y conversión de datos. Impulsa la eficiencia de desarrolladores y creadores.",
+    "homeDescription": "Procesa textos y archivos por lotes y ahorra tiempo en correcciones línea por línea y tareas de copiar y pegar.",
     "ogTitle": "ToolsByAI | Herramientas de Traducción y Dev con IA",
     "ogDescription": "ToolsByAI: 20 herramientas open source para traducir subtítulos, Markdown y JSON i18n. Sin instalación, en el navegador."
   },
@@ -354,11 +384,10 @@
     "failure": "Fallo al copiar, copia manualmente"
   },
   "ChineseConversion": {
-    "description1": "Admite la subida directa de archivos TXT, Markdown y JSON o el procesamiento por lotes de grandes volúmenes de texto de forma local en su navegador: sin subidas a servidores para garantizar total privacidad. Convierta con precisión entre chino simplificado, chino tradicional (Taiwán/Hong Kong) y shinjitai japonés con adaptación de términos regionales, exportación directa y diccionario de palabras protegidas.",
-    "description2": "Ejemplos: Chino simplificado 自行车 → tradicional Taiwán 腳踏車, 视频 → 影片, 内存 → 記憶體 — las diferencias regionales de vocabulario se convierten automáticamente. Para consultas o sugerencias, contáctenos a través de la comunidad o la página de comentarios.",
+    "description1": "Convierte textos o archivos en lote entre chino simplificado, chino tradicional de Taiwán o Hong Kong y japonés shinjitai.",
+    "description2": "Toda la conversión se realiza de forma local.",
     "conversionSettings": "Configuración de conversión",
     "phraseConversionTooltip": "También convierte vocabulario regional (p. ej. 视频 ↔ 影片, 幼儿园 ↔ 幼稚園)",
-    "phraseConversion": "Convertir términos regionales",
     "smartLineBreakTooltip": "Fusionar automáticamente párrafos rotos para mejorar el diseño",
     "directExportTooltip": "Descargar el archivo convertido directamente, omitiendo la vista previa",
     "customLanguage": "Script personalizado",
@@ -375,7 +404,20 @@
     "langHongKong": "Chino tradicional (Hong Kong)",
     "langHongKongPhrase": "Tradicional (Hong Kong) + términos regionales",
     "langOpenCC": "Chino tradicional (OpenCC)",
-    "langJapanese": "Nuevos caracteres japoneses (shinjitai)"
+    "langJapanese": "Nuevos caracteres japoneses (shinjitai)",
+    "traditionalStandard": "Variante tradicional",
+    "stdOpenCC": "OpenCC estándar",
+    "stdTaiwan": "Taiwán",
+    "stdTaiwanPhrase": "Taiwán + términos",
+    "stdHongKong": "Hong Kong",
+    "stdHongKongPhrase": "Hong Kong + términos",
+    "swapLanguages": "Intercambiar origen y destino",
+    "resultEmptyHint": "Elija una dirección abajo: el resultado se mostrará lado a lado para comparar",
+    "diffChangesCount": "{count} cambios ({chars} caracteres)",
+    "diffNoChanges": "No se detectaron cambios",
+    "diffSkippedLarge": "Texto extenso: resaltado omitido",
+    "viewEdit": "Editar",
+    "viewDiff": "Resaltar cambios"
   },
   "ProtectedRuleManager": {
     "drawerTitle": "Reglas de reemplazo personalizadas",
@@ -444,7 +486,6 @@
   },
   "NotFound": {
     "title": "Página no encontrada",
-    "description": "La página que visitaste no existe o ha sido movida.",
-    "goHome": "Volver al inicio"
+    "description": "La página que visitaste no existe o ha sido movida."
   }
 }
