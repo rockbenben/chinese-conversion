@@ -11,13 +11,14 @@ import UploadSourceCard from "@/app/components/UploadSourceCard";
 import { effectiveCount, useProtectedRules, type ProtectedRule } from "@/app/components/protectedRuleManager";
 import { useCopyToClipboard } from "@/app/hooks/useCopyToClipboard";
 import { useFileExport } from "@/app/hooks/useFileExport";
+import { processTextFiles, type BatchProgress, type BatchReport } from "@/app/lib/processTextFiles";
 import useFileUpload from "@/app/hooks/useFileUpload";
 import { useLocalStorage } from "@/app/hooks/useLocalStorage";
 import { useResetOnSourceChange } from "@/app/hooks/useResetOnSourceChange";
 import { useRevealResult } from "@/app/hooks/useRevealResult";
 import { useTextStats } from "@/app/hooks/useTextStats";
 import { tryAutoReload } from "@/app/lib/autoReload";
-import { cleanLines, describeExport, downloadFile, getFileTypePresetConfig, isChapterTitleLine, punctuationEndRegex, pureNumberRegex, specialLineStartRegex } from "@/app/utils";
+import { cleanLines, getFileTypePresetConfig, isChapterTitleLine, punctuationEndRegex, pureNumberRegex, specialLineStartRegex } from "@/app/utils";
 import styles from "./chineseConversion.module.css";
 import { computeConversionDiff } from "./conversionDiff";
 
@@ -29,8 +30,6 @@ const uploadFileTypes = getFileTypePresetConfig("richText");
 
 type TraditionalStandard = "t" | "tw" | "twp" | "hk" | "hkp";
 type LastRunMeta = { from: LocaleCode; to: LocaleCode; sourceSnapshot: string };
-type BatchProgress = { current: number; total: number; fileName: string };
-type BatchReport = { details: string[]; exported: number; failed: number };
 
 const VALID_TRADITIONAL_STANDARDS = new Set<TraditionalStandard>(["t", "tw", "twp", "hk", "hkp"]);
 
@@ -209,53 +208,16 @@ const ChineseConversion = () => {
   };
 
   const runBatchConversion = async (converter: (input: string) => string) => {
-    const items = fileList.filter((item): item is (typeof fileList)[number] & { localFile: File } => Boolean(item.localFile));
-    if (items.length === 0) {
+    if (multipleFiles.length === 0) {
       message.error(t("uploadFilesFirst"));
       return;
     }
-
-    const report: BatchReport = { details: [], exported: 0, failed: 0 };
-    for (const [index, { localFile: file, encoding }] of items.entries()) {
-      if (!mounted.current) return;
-      setBatchProgress({ current: index + 1, total: items.length, fileName: file.name });
-
-      const input = await new Promise<string | null>((resolve) => readFile(file, resolve, () => resolve(null), encoding));
-      if (!mounted.current) return;
-      if (input === null) {
-        report.failed++;
-        report.details.push(`${file.name} · ${tCommon("fileReadFailed")}`);
-        continue;
-      }
-
-      let convertedText: string;
-      try {
-        convertedText = convertTextWith(converter, input);
-      } catch (err) {
-        console.error("chinese-conversion batch file failed", err);
-        report.failed++;
-        report.details.push(`${file.name} · ${t("conversionFailed")}`);
-        continue;
-      }
-
-      if (!convertedText) {
-        report.details.push(`${file.name} · ${tCommon("emptyResult")}`);
-        continue;
-      }
-
-      try {
-        const saved = await downloadFile(convertedText, file.name);
-        const detail = saved.dir ? describeExport(tCommon, saved) : tCommon("browserDownloadRequested", { fileName: saved.fileName });
-        report.exported++;
-        report.details.push(saved.fileName === file.name ? detail : `${file.name} · ${detail}`);
-      } catch (err) {
-        console.error("chinese-conversion batch export failed", err);
-        report.failed++;
-        report.details.push(tCommon("exportFailed", { fileName: file.name }));
-      }
-    }
-
-    if (mounted.current) {
+    const report = await processTextFiles({
+      fileList, readFile, processText: (input) => convertTextWith(converter, input),
+      isMounted: () => mounted.current, onProgress: setBatchProgress,
+      t: tCommon, processError: t("conversionFailed"),
+    });
+    if (report && mounted.current) {
       setBatchReport(report);
       if (report.failed === 0 && report.exported > 0) {
         message.success(tCommon("batchDownloaded"), 6);
