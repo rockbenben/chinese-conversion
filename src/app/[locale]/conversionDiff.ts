@@ -43,7 +43,7 @@ const diffPair = (src: string, dst: string, out: DiffSegment[]) => {
       if (next?.added) {
         appendSegment(out, { text: next.value, changed: true, original: part.value });
         changeCount += 1;
-        changedChars += next.value.length;
+        changedChars += next.count;
         i += 1;
       }
       continue;
@@ -51,7 +51,7 @@ const diffPair = (src: string, dst: string, out: DiffSegment[]) => {
     if (part.added) {
       appendSegment(out, { text: part.value, changed: true });
       changeCount += 1;
-      changedChars += part.value.length;
+      changedChars += part.count;
     }
   }
 

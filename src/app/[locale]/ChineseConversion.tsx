@@ -8,7 +8,7 @@ import type { LocaleCode } from "js-opencc";
 import { useTranslations } from "next-intl";
 import StatsFooter from "@/app/components/StatsFooter";
 import UploadSourceCard from "@/app/components/UploadSourceCard";
-import { effectiveCount, useProtectedRules, type ProtectedRule } from "@/app/components/protectedRuleManager";
+import { createProtectedConverter, effectiveCount, useProtectedRules, type ProtectedRule } from "@/app/components/protectedRuleManager";
 import { useCopyToClipboard } from "@/app/hooks/useCopyToClipboard";
 import { useFileExport } from "@/app/hooks/useFileExport";
 import { processTextFiles, type BatchProgress, type BatchReport } from "@/app/lib/processTextFiles";
@@ -29,6 +29,7 @@ const { TextArea } = Input;
 const uploadFileTypes = getFileTypePresetConfig("richText");
 
 type TraditionalStandard = "t" | "tw" | "twp" | "hk" | "hkp";
+type PhraseMode = "auto" | "on" | "off";
 type LastRunMeta = { from: LocaleCode; to: LocaleCode; sourceSnapshot: string };
 
 const VALID_TRADITIONAL_STANDARDS = new Set<TraditionalStandard>(["t", "tw", "twp", "hk", "hkp"]);
@@ -38,7 +39,7 @@ const TRADITIONAL_STANDARDS: { value: TraditionalStandard; labelKey: string; has
   { value: "tw", labelKey: "stdTaiwan" },
   { value: "twp", labelKey: "stdTaiwanPhrase", hasPhraseTooltip: true },
   { value: "hk", labelKey: "stdHongKong" },
-  { value: "hkp", labelKey: "stdHongKongPhrase", hasPhraseTooltip: true },
+  { value: "hkp", labelKey: "stdHongKongPhrase" },
 ];
 
 // 哪一个 protectedDict（s2t / t2s）应在这次转换里生效。
@@ -91,6 +92,7 @@ const ChineseConversion = () => {
     { value: "hkp", label: t("langHongKongPhrase") },
     { value: "t", label: t("langOpenCC") },
     { value: "jp", label: t("langJapanese") },
+    { value: "seal", label: t("langSeal") },
   ];
 
   const upload = useFileUpload("chinese-conversion");
@@ -128,6 +130,8 @@ const ChineseConversion = () => {
   const [smartLineBreak, setSmartLineBreak] = useLocalStorage("chinese-conversion-smartLineBreak", false);
   const [customFrom, setCustomFrom] = useLocalStorage<LocaleCode>("chinese-conversion-customFrom", "cn");
   const [customTo, setCustomTo] = useLocalStorage<LocaleCode>("chinese-conversion-customTo", "twp");
+  const [storedPhraseMode, setPhraseMode] = useLocalStorage<PhraseMode>("chinese-conversion-phraseMode", "auto");
+  const phraseMode = storedPhraseMode === "on" || storedPhraseMode === "off" ? storedPhraseMode : "auto";
 
   const [s2tRules, setS2tRules] = useProtectedRules("s2t");
   const [t2sRules, setT2sRules] = useProtectedRules("t2s");
@@ -186,13 +190,8 @@ const ChineseConversion = () => {
 
     const direction = getProtectedDirection(from, to);
     const activeRules: ProtectedRule[] = enableProtectedRules ? (direction === "s2t" ? s2tRules : direction === "t2s" ? t2sRules : []) : [];
-    const protectedDict: string[][] = activeRules.filter((r) => r.from && r.to).map((r) => [r.from, r.to]);
-
     try {
-      const { createConverter } = await import("js-opencc");
-      // 传数组而非 undefined:undefined 会触发 createConverter 自动加载打包内
-      // ProtectedDict.txt(走 node:fs,浏览器里多余);空数组即「不保护」。
-      return await createConverter({ from, to }, protectedDict);
+      return await createProtectedConverter({ from, to, loadCustomPhrases: phraseMode === "auto" ? undefined : phraseMode === "on" }, activeRules);
     } catch (err) {
       console.error("chinese-conversion converter load failed", err);
       // 自愈只包转换器与字典加载：chunk 404 时重载可修复；后续转换/导出报错只弹提示不刷新。
@@ -535,6 +534,9 @@ const ChineseConversion = () => {
                 {t("customConvert")}
               </Button>
             </div>
+            {(customFrom === "seal" || customTo === "seal") && (
+              <Typography.Text type="secondary" className="!text-xs">{t("sealFontHint")}</Typography.Text>
+            )}
             {enableProtectedRules && getProtectedDirection(customFrom, customTo) === null && totalRuleCount > 0 && (
               <Typography.Text type="warning" className="!text-xs">
                 {t("customRulesNotActive")}
@@ -546,6 +548,24 @@ const ChineseConversion = () => {
         {/* ── Tier 3: Options & Integrated Custom Replacement Rules Strip ──────── */}
         <section className={styles.optionsCard} aria-label={tPR("customReplace")}>
           <div className={styles.optionsGroup}>
+            <Space size={6} wrap>
+              <Tooltip title={t("taiwanPhraseHint")}>
+                <label className={styles.groupLabel} htmlFor="chinese-phrase-mode">{t("taiwanPhraseList")}</label>
+              </Tooltip>
+              <Select<PhraseMode>
+                id="chinese-phrase-mode"
+                popupMatchSelectWidth={false}
+                size="small"
+                disabled={controlsLocked}
+                value={phraseMode}
+                onChange={setPhraseMode}
+                options={[
+                  { value: "auto", label: t("phraseAuto") },
+                  { value: "on", label: t("phraseOn") },
+                  { value: "off", label: t("phraseOff") },
+                ]}
+              />
+            </Space>
             <Tooltip title={t("smartLineBreakTooltip")}>
               <label className={styles.inlineToggle}>
                 <Switch size="small" disabled={controlsLocked} checked={smartLineBreak} onChange={setSmartLineBreak} aria-label={tCommon("smartLineBreak")} />

@@ -18,7 +18,7 @@
     "diff": "^9",
     "file-saver": "^2.0.5",
     "idb-keyval": "^6.3.0",
-    "js-opencc": "^1",
+    "js-opencc": "^1.4.7",
     "jschardet": "^3.1.4",
     "next": "16.4.6",
     "next-intl": "^4",
