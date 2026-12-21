@@ -249,6 +249,10 @@
     "failure": "Copia fallita, copia manualmente"
   },
   "ChineseConversion": {
+    "zipFiles": "Scarica in formato ZIP",
+    "autoZip": "ZIP automatico da {count} file in su",
+    "retryExport": "Riprova a esportare",
+    "saveSeparately": "Salva separatamente",
     "description1": "Converti testi o file in serie tra cinese semplificato, cinese tradizionale di Taiwan o Hong Kong e giapponese shinjitai.",
     "description2": "La conversione avviene interamente in locale.",
     "conversionSettings": "Impostazioni di Conversione",

@@ -249,6 +249,10 @@
     "failure": "Kopyalama başarısız, manuel kopyalayın"
   },
   "ChineseConversion": {
+    "zipFiles": "ZIP olarak indir",
+    "autoZip": "{count} veya daha fazla dosya otomatik olarak ZIP’e alınır",
+    "retryExport": "Dışa aktarmayı yeniden dene",
+    "saveSeparately": "Ayrı ayrı kaydet",
     "description1": "Metinleri veya dosyaları Basitleştirilmiş Çince, Geleneksel Çince (Tayvan veya Hong Kong) ve Japonca shinjitai arasında toplu olarak dönüştürün.",
     "description2": "Dönüştürme işleminin tamamı yerel olarak yapılır.",
     "conversionSettings": "Dönüştürme Ayarları",

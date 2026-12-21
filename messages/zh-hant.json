@@ -297,6 +297,10 @@
     "manageRules": "管理規則"
   },
   "ChineseConversion": {
+    "zipFiles": "打包為 ZIP 下載",
+    "autoZip": "輸出 {count} 個檔案以上時自動打包成 ZIP",
+    "retryExport": "重試匯出",
+    "saveSeparately": "逐一儲存",
     "description1": "批次轉換文字或檔案，支援簡體中文、台灣繁體、香港繁體和日文新字體。",
     "description2": "所有轉換皆在本機完成。",
     "conversionSettings": "轉換設定",

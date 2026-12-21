@@ -249,6 +249,10 @@
     "failure": "Sao chép thất bại, vui lòng sao chép thủ công"
   },
   "ChineseConversion": {
+    "zipFiles": "Tải xuống dạng ZIP",
+    "autoZip": "Tự động nén ZIP từ {count} tệp trở lên",
+    "retryExport": "Thử xuất lại",
+    "saveSeparately": "Lưu riêng từng tệp",
     "description1": "Chuyển đổi hàng loạt văn bản hoặc tệp giữa tiếng Trung giản thể, tiếng Trung phồn thể (Đài Loan hoặc Hồng Kông) và chữ Nhật shinjitai.",
     "description2": "Toàn bộ quá trình chuyển đổi diễn ra trên thiết bị.",
     "conversionSettings": "Cài đặt chuyển đổi",

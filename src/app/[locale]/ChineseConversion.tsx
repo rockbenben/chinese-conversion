@@ -2,7 +2,7 @@
 
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { Alert, App, Button, Card, Flex, Input, Progress, Segmented, Select, Space, Spin, Switch, Tooltip, Typography } from "antd";
+import { App, Button, Card, Flex, Input, Progress, Segmented, Select, Space, Spin, Switch, Tooltip, Typography } from "antd";
 import { CopyOutlined, DownloadOutlined, EditOutlined, HighlightOutlined, SwapOutlined, ThunderboltOutlined } from "@ant-design/icons";
 import type { LocaleCode } from "js-opencc";
 import { useTranslations } from "next-intl";
@@ -10,8 +10,10 @@ import StatsFooter from "@/app/components/StatsFooter";
 import UploadSourceCard from "@/app/components/UploadSourceCard";
 import { createProtectedConverter, effectiveCount, useProtectedRules, type ProtectedRule } from "@/app/components/protectedRuleManager";
 import { useCopyToClipboard } from "@/app/hooks/useCopyToClipboard";
+import { useLockExportFolder } from "@/app/components/ExportFolder";
 import { useFileExport } from "@/app/hooks/useFileExport";
-import { processTextFiles, type BatchProgress, type BatchReport } from "@/app/lib/processTextFiles";
+import { TextBatchExport, useBatchReport } from "@/app/components/TextBatchExport";
+import { AUTO_ZIP_COUNT, processTextFiles, type BatchProgress } from "@/app/lib/processTextFiles";
 import useFileUpload from "@/app/hooks/useFileUpload";
 import { useLocalStorage } from "@/app/hooks/useLocalStorage";
 import { useResetOnSourceChange } from "@/app/hooks/useResetOnSourceChange";
@@ -102,12 +104,15 @@ const ChineseConversion = () => {
   const [lastRun, setLastRun] = useState<LastRunMeta | null>(null);
   const [viewMode, setViewMode] = useState<"edit" | "diff">("edit");
   const [batchProgress, setBatchProgress] = useState<BatchProgress | null>(null);
-  const [batchReport, setBatchReport] = useState<BatchReport | null>(null);
   // Single-text & batch conversions load js-opencc asynchronously — track processing
   // so buttons reflect progress and prevent double-submission.
   const [processing, setProcessing] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  useLockExportFolder(processing || exporting);
 
   const mounted = useRef(true);
+  const { batchReport, setBatchReport, retryExport } = useBatchReport(setProcessing, mounted);
+  const [batchZip, setBatchZip] = useLocalStorage("chinese-conversion-batchZip", false);
   useEffect(() => {
     mounted.current = true;
     return () => {
@@ -161,9 +166,14 @@ const ChineseConversion = () => {
   const localeLabel = (code: LocaleCode) => localizedCnLanguages.find((o) => o.value === code)?.label ?? code;
   const controlsLocked = processing || isFileProcessing || ruleDrawerOpen;
 
-  const handleExportFile = (text: string) => {
-    const fileName = multipleFiles[0]?.name || "jianfan.txt";
-    void exportFile(text, fileName);
+  const singleFileName = multipleFiles[0]?.name || "jianfan.txt";
+  const handleExportFile = async () => {
+    setExporting(true);
+    try {
+      await exportFile(result, singleFileName);
+    } finally {
+      setExporting(false);
+    }
   };
 
   const handleMoveResultToSource = () => {
@@ -212,18 +222,13 @@ const ChineseConversion = () => {
       return;
     }
     const report = await processTextFiles({
+      zipPreferred: multipleFiles.length < AUTO_ZIP_COUNT && batchZip,
+      archiveName: "converted.zip",
       fileList, readFile, processText: (input) => convertTextWith(converter, input),
       isMounted: () => mounted.current, onProgress: setBatchProgress,
       t: tCommon, processError: t("conversionFailed"),
     });
-    if (report && mounted.current) {
-      setBatchReport(report);
-      if (report.failed === 0 && report.exported > 0) {
-        message.success(tCommon("batchDownloaded"), 6);
-      } else if (report.failed > 0) {
-        message.error(t("conversionFailed"), 6);
-      }
-    }
+    if (report && mounted.current) setBatchReport(report);
   };
 
   const executeConversion = async (from: LocaleCode, to: LocaleCode) => {
@@ -258,13 +263,16 @@ const ChineseConversion = () => {
       }
 
       if (!mounted.current) return;
+      const showResult = () => {
+        if (!mounted.current) return;
+        setResult(convertedText);
+        setLastRun({ from, to, sourceSnapshot: sourceText });
+      };
       if (directExport) {
-        handleExportFile(convertedText);
-        return;
+        await exportFile(convertedText, singleFileName, undefined, undefined, showResult);
+      } else {
+        showResult();
       }
-
-      setResult(convertedText);
-      setLastRun({ from, to, sourceSnapshot: sourceText });
     } finally {
       if (mounted.current) {
         setBatchProgress(null);
@@ -370,7 +378,7 @@ const ChineseConversion = () => {
                     <Button size="small" icon={<CopyOutlined aria-hidden />} onClick={() => void copyToClipboard(result)}>
                       {tCommon("copy")}
                     </Button>
-                    <Button type="primary" size="small" icon={<DownloadOutlined aria-hidden />} onClick={() => handleExportFile(result)}>
+                    <Button type="primary" size="small" icon={<DownloadOutlined aria-hidden />} loading={exporting} onClick={handleExportFile}>
                       {tCommon("exportFile")}
                     </Button>
                   </Space>
@@ -426,18 +434,7 @@ const ChineseConversion = () => {
             )}
 
             {isBatchMode && batchReport && (
-              <Alert
-                showIcon
-                type={batchReport.exported === batchReport.details.length ? "success" : batchReport.failed === batchReport.details.length ? "error" : "warning"}
-                title={tCommon("batchResult", { exported: batchReport.exported, total: batchReport.details.length })}
-                description={
-                  <ul className="max-h-48 list-disc overflow-y-auto ps-5">
-                    {batchReport.details.map((detail, index) => (
-                      <li key={index}>{detail}</li>
-                    ))}
-                  </ul>
-                }
-              />
+              <TextBatchExport tool="ChineseConversion" report={batchReport} disabled={controlsLocked} onRetry={retryExport} />
             )}
           </div>
         </div>
@@ -578,7 +575,14 @@ const ChineseConversion = () => {
                 <span>{tCommon("singleFileMode")}</span>
               </label>
             </Tooltip>
-            {multipleFiles.length < 2 && (
+            {multipleFiles.length >= AUTO_ZIP_COUNT ? (
+              <Typography.Text type="secondary" className="wrap-anywhere">{t("autoZip", { count: AUTO_ZIP_COUNT })}</Typography.Text>
+            ) : isBatchMode ? (
+              <label className={styles.inlineToggle}>
+                <Switch size="small" disabled={controlsLocked} checked={batchZip} onChange={setBatchZip} aria-label={t("zipFiles")} />
+                <span>{t("zipFiles")}</span>
+              </label>
+            ) : (
               <Tooltip title={t("directExportTooltip")}>
                 <label className={styles.inlineToggle}>
                   <Switch size="small" disabled={controlsLocked} checked={directExport} onChange={setDirectExport} aria-label={tCommon("directExport")} />

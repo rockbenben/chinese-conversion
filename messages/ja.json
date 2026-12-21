@@ -249,6 +249,10 @@
     "failure": "コピーに失敗しました。手動でコピーしてください"
   },
   "ChineseConversion": {
+    "zipFiles": "ZIP でまとめてダウンロード",
+    "autoZip": "{count} ファイル以上は自動で ZIP にまとめます",
+    "retryExport": "エクスポートを再試行",
+    "saveSeparately": "個別に保存",
     "description1": "簡体字、繁体字（台湾・香港）、日本語の新字体の間で、テキストやファイルを一括変換できます。",
     "description2": "変換はすべてローカルで行われます。",
     "conversionSettings": "変換設定",

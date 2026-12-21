@@ -249,6 +249,10 @@
     "failure": "복사 실패, 수동으로 복사하세요"
   },
   "ChineseConversion": {
+    "zipFiles": "ZIP으로 다운로드",
+    "autoZip": "파일이 {count}개 이상이면 자동으로 ZIP으로 압축합니다",
+    "retryExport": "내보내기 다시 시도",
+    "saveSeparately": "개별 저장",
     "description1": "텍스트나 파일을 중국어 간체, 중국어 번체(대만 또는 홍콩), 일본어 신자체 간에 일괄 변환합니다.",
     "description2": "모든 변환은 로컬에서 이루어집니다.",
     "conversionSettings": "변환 설정",

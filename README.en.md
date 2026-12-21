@@ -94,7 +94,7 @@ Click **Manage Rules** on the Protected Dictionary panel to open the drawer, whe
 
 - **Smart Line Break**: re-detect paragraph boundaries via Chinese end-of-sentence punctuation (。？！…), pure-numeric lines, and special starters, then re-merge wrap-broken lines (OCR cleanup helper, toggle-able independently)
 - **Single-File Mode**: process one file at a time; uploading a new file replaces the current one
-- **Auto-Export After Conversion**: skip the preview and download directly — useful for batch runs
+- **Auto-Export After Conversion**: save a single file immediately and skip the preview
 
 ### Result card
 
@@ -104,7 +104,13 @@ After a single-file conversion, the result card appears with:
 - **Export**: download under the original filename (or `jianfan.txt`)
 - **Edit in place**: modify the result text directly in the card
 
-With Auto-Export enabled, the preview is skipped and the result downloads immediately.
+For a single file, auto-export skips the preview on success. If saving fails, the result stays on screen so you can export it again without rerunning the tool.
+
+### Batch export
+
+Batches save automatically. Only successful, nonempty results count. One file saves directly. Two or three save separately by default, with ZIP available as an option. Four or more are automatically zipped. The export folder only determines where files are saved.
+
+Large batches split into smaller archives, and oversized files save separately. Files with the same name get unique numbers inside the ZIP. If creating or saving the archive fails, choose **Retry export** or **Save separately**. If only some individual files fail to save, **Retry export** saves just those files without processing them again.
 
 ## Use cases
 
