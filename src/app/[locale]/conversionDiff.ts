@@ -1,8 +1,12 @@
 import { diffChars } from "diff";
 
-export const MAX_WHOLE_DIFF_CHARS = 8_000;
-export const MAX_LINE_DIFF_CHARS = 50_000;
-export const MAX_SINGLE_LINE_CHARS = 2_000;
+import {
+  CONVERSION_WHOLE_CHARS as MAX_WHOLE_DIFF_CHARS,
+  CONVERSION_LINES_CHARS as MAX_LINE_DIFF_CHARS,
+  CONVERSION_LINE_CHARS as MAX_SINGLE_LINE_CHARS,
+} from "@/app/lib/largeTextPolicy";
+
+export { MAX_WHOLE_DIFF_CHARS, MAX_LINE_DIFF_CHARS, MAX_SINGLE_LINE_CHARS };
 
 export type DiffSegment = {
   text: string;
@@ -73,6 +77,11 @@ export const computeConversionDiff = (source: string, output: string): Conversio
     };
   }
 
+  // Both fallback paths reject texts above this limit. Check before allocating
+  // a pair of line arrays for a potentially book-sized conversion.
+  if (Math.max(source.length, output.length) > MAX_LINE_DIFF_CHARS) {
+    return { changeCount: 0, changedChars: 0, segments: null, tooLarge: true };
+  }
   const srcLines = source.split("\n");
   const dstLines = output.split("\n");
   const segments: DiffSegment[] = [];
@@ -81,7 +90,6 @@ export const computeConversionDiff = (source: string, output: string): Conversio
 
   if (srcLines.length === dstLines.length) {
     if (
-      Math.max(source.length, output.length) > MAX_LINE_DIFF_CHARS ||
       srcLines.some((line) => line.length > MAX_SINGLE_LINE_CHARS) ||
       dstLines.some((line) => line.length > MAX_SINGLE_LINE_CHARS)
     ) {

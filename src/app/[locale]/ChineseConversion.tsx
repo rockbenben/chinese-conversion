@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import PreviewTextArea from "@/app/components/PreviewTextArea";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { App, Button, Card, Flex, Input, Progress, Segmented, Select, Space, Spin, Switch, Tooltip, Typography } from "antd";
+import { App, Button, Card, Flex, Progress, Segmented, Select, Space, Switch, Tooltip, Typography } from "antd";
 import { CopyOutlined, DownloadOutlined, EditOutlined, HighlightOutlined, SwapOutlined, ThunderboltOutlined } from "@ant-design/icons";
 import type { LocaleCode } from "js-opencc";
 import { useTranslations } from "next-intl";
@@ -18,21 +19,23 @@ import useFileUpload from "@/app/hooks/useFileUpload";
 import { useLocalStorage } from "@/app/hooks/useLocalStorage";
 import { useResetOnSourceChange } from "@/app/hooks/useResetOnSourceChange";
 import { useRevealResult } from "@/app/hooks/useRevealResult";
-import { useTextStats } from "@/app/hooks/useTextStats";
+import { useDeferredTextStats, useTextStats } from "@/app/hooks/useTextStats";
 import { tryAutoReload } from "@/app/lib/autoReload";
-import { cleanLines, getFileTypePresetConfig, isChapterTitleLine, punctuationEndRegex, pureNumberRegex, specialLineStartRegex } from "@/app/utils";
+import { getFileTypePresetConfig } from "@/app/utils";
+import { applySmartLineBreak } from "./task";
+import { shouldComputeInWorker } from "@/app/lib/largeTextPolicy";
+import { useTaskRunner } from "@/app/hooks/useComputation";
 import styles from "./chineseConversion.module.css";
 import { computeConversionDiff } from "./conversionDiff";
 
 const ProtectedRuleDrawer = dynamic(() => import("@/app/components/protectedRuleManager/ProtectedRuleDrawer"), { ssr: false });
 
-const { TextArea } = Input;
 
 const uploadFileTypes = getFileTypePresetConfig("richText");
 
 type TraditionalStandard = "t" | "tw" | "twp" | "hk" | "hkp";
 type PhraseMode = "auto" | "on" | "off";
-type LastRunMeta = { from: LocaleCode; to: LocaleCode; sourceSnapshot: string };
+type LastRunMeta = { from: LocaleCode; to: LocaleCode };
 
 const VALID_TRADITIONAL_STANDARDS = new Set<TraditionalStandard>(["t", "tw", "twp", "hk", "hkp"]);
 
@@ -50,30 +53,6 @@ const getProtectedDirection = (from: string, to: string): "s2t" | "t2s" | null =
   if (from === "cn" && to !== "cn") return "s2t";
   if (to === "cn" && from !== "cn") return "t2s";
   return null;
-};
-
-// 章节标题前后都要断行:specialLineStartRegex 的 `第.*[章节卷]`
-// 分支锚定行尾,"第一章 初见" 这类带副标题的行两个方向都测不中,
-// 标题会与正文无分隔地黏成一行("第一章 初见他推开门。")。
-// 排除【数词开头】的行:chapterTitleRegex 的编号分支接受无「第」的
-// "一部/三幕/十集…" —— 硬折行首的量词短语("一部手机递了过来。")
-// 会被当标题在句子中间插空行。无第前缀的纯数词标题在本合并启发式
-// 里与量词散文不可区分,放弃支持(novel-processor 不受影响)。
-const applySmartLineBreak = (text: string): string => {
-  const lines = cleanLines(text, true);
-  if (lines.length === 0) return "";
-  const isTitleForBreak = (line: string) => isChapterTitleLine(line) && !/^[\d〇零一二两三四五六七八九十百千万壹贰叁肆伍陆柒捌玖拾佰仟]/.test(line);
-  return lines.reduce((merged, current, index, arr) => {
-    if (index === 0) return current;
-    const shouldAddNewline =
-      punctuationEndRegex.test(arr[index - 1]) ||
-      pureNumberRegex.test(current) ||
-      pureNumberRegex.test(arr[index - 1]) ||
-      specialLineStartRegex.test(current) ||
-      isTitleForBreak(current) ||
-      isTitleForBreak(arr[index - 1]);
-    return merged + (shouldAddNewline ? "\n\n" : "") + current;
-  }, "");
 };
 
 const ChineseConversion = () => {
@@ -121,7 +100,7 @@ const ChineseConversion = () => {
   }, []);
 
   const sourceStats = useTextStats(sourceText);
-  const resultStats = useTextStats(result);
+  const { deferredText: deferredResult, stats: resultStats } = useDeferredTextStats(result);
   const resultRef = useRevealResult(processing, Boolean(result || batchReport));
 
   // Migrate legacy phraseConversion flag to the explicit Traditional standard selector
@@ -157,9 +136,8 @@ const ChineseConversion = () => {
 
   useResetOnSourceChange(sourceText, clearOutcome);
 
-  const deferredResult = useDeferredValue(result);
-  const deferredLastRun = useDeferredValue(lastRun);
-  const diffSummary = useMemo(() => (deferredResult && deferredLastRun ? computeConversionDiff(deferredLastRun.sourceSnapshot, deferredResult) : null), [deferredLastRun, deferredResult]);
+  // A source change already invalidates lastRun. Keep only the locale pair.
+  const diffSummary = useMemo(() => (deferredResult && lastRun ? computeConversionDiff(sourceText, deferredResult) : null), [lastRun, sourceText, deferredResult]);
   const canShowDiff = Boolean(diffSummary && !diffSummary.tooLarge && diffSummary.changeCount > 0);
   const effectiveViewMode = viewMode === "diff" && canShowDiff ? "diff" : "edit";
 
@@ -189,7 +167,9 @@ const ChineseConversion = () => {
     setCustomTo(nextTo);
   };
 
-  const loadConverter = async (from: LocaleCode, to: LocaleCode): Promise<((input: string) => string) | null> => {
+  const runner = useTaskRunner();
+  type Convert = (input: string) => Promise<string>;
+  const loadConverter = async (from: LocaleCode, to: LocaleCode): Promise<Convert | null> => {
     // localStorage 里的值只有【编译期】类型,JSON.parse 出来什么都可能(旧版本残留、
     // 手改 devtools)。坏值会让 createConverter 同步抛 Unknown locale —— 那一步正是
     // 下面唯一允许重载的地方,先挡在门外以免刷掉用户输入。
@@ -200,8 +180,16 @@ const ChineseConversion = () => {
 
     const direction = getProtectedDirection(from, to);
     const activeRules: ProtectedRule[] = enableProtectedRules ? (direction === "s2t" ? s2tRules : direction === "t2s" ? t2sRules : []) : [];
+    const options = { from, to, loadCustomPhrases: phraseMode === "auto" ? undefined : phraseMode === "on" };
+    const background = (source: string) => runner.run("chinese", { source, conversion: { options, rules: activeRules }, smartLineBreak });
+    if (uploadMode === "single" && shouldComputeInWorker(sourceText)) return background;
     try {
-      return await createProtectedConverter({ from, to, loadCustomPhrases: phraseMode === "auto" ? undefined : phraseMode === "on" }, activeRules);
+      const converter = await createProtectedConverter(options, activeRules);
+      return async (input) => {
+        if (shouldComputeInWorker(input)) return background(input);
+        const converted = converter(input);
+        return smartLineBreak ? applySmartLineBreak(converted) : converted;
+      };
     } catch (err) {
       console.error("chinese-conversion converter load failed", err);
       // 自愈只包转换器与字典加载：chunk 404 时重载可修复；后续转换/导出报错只弹提示不刷新。
@@ -211,12 +199,7 @@ const ChineseConversion = () => {
     }
   };
 
-  const convertTextWith = (converter: (input: string) => string, input: string): string => {
-    const converted = converter(input);
-    return smartLineBreak ? applySmartLineBreak(converted) : converted;
-  };
-
-  const runBatchConversion = async (converter: (input: string) => string) => {
+  const runBatchConversion = async (converter: Convert) => {
     if (multipleFiles.length === 0) {
       message.error(t("uploadFilesFirst"));
       return;
@@ -224,7 +207,7 @@ const ChineseConversion = () => {
     const report = await processTextFiles({
       zipPreferred: multipleFiles.length < AUTO_ZIP_COUNT && batchZip,
       archiveName: "converted.zip",
-      fileList, readFile, processText: (input) => convertTextWith(converter, input),
+      fileList, readFile, processText: converter,
       isMounted: () => mounted.current, onProgress: setBatchProgress,
       t: tCommon, processError: t("conversionFailed"),
     });
@@ -249,13 +232,9 @@ const ChineseConversion = () => {
         return;
       }
 
-      // 转换与排版为同步 CPU 运算，先让出主线程一帧使点击态与加载态及时绘制（改善 INP）。
-      await new Promise<void>((resolve) => setTimeout(resolve, 0));
-      if (!mounted.current) return;
-
       let convertedText: string;
       try {
-        convertedText = convertTextWith(converter, sourceText);
+        convertedText = await converter(sourceText);
       } catch (err) {
         console.error("chinese-conversion failed", err);
         if (mounted.current) message.error(t("conversionFailed"));
@@ -266,7 +245,7 @@ const ChineseConversion = () => {
       const showResult = () => {
         if (!mounted.current) return;
         setResult(convertedText);
-        setLastRun({ from, to, sourceSnapshot: sourceText });
+        setLastRun({ from, to });
       };
       if (directExport) {
         await exportFile(convertedText, singleFileName, undefined, undefined, showResult);
@@ -296,11 +275,9 @@ const ChineseConversion = () => {
   };
 
   const isBatchMode = uploadMode === "multiple";
-  const resultEditable = !controlsLocked && resultStats.isEditable;
-  const displayResult = resultStats.isTooLong ? resultStats.displayText : result;
 
   return (
-    <Spin spinning={isFileProcessing} description={tCommon("pleaseWait")} size="large">
+    <div aria-busy={isFileProcessing || undefined}>
       <div className={styles.workspace}>
         {/* ── Tier 1: 50/50 Side-by-Side Workbench (Single) or Batch Stack ────── */}
         <div className={isBatchMode ? styles.workbenchBatch : styles.workbench}>
@@ -312,7 +289,7 @@ const ChineseConversion = () => {
               fileTypes={uploadFileTypes}
               formatsHint={uploadFileTypes.formatLabel({ maxVisible: 8, separator: " " })}
               multiFile
-              locked={controlsLocked}
+              locked={processing || ruleDrawerOpen}
               onClear={clearOutcome}
               onSourceChange={clearOutcome}
               textDirection="auto"
@@ -419,17 +396,20 @@ const ChineseConversion = () => {
                     )}
                   </div>
                 ) : (
-                  <TextArea
-                    value={displayResult}
-                    onChange={resultEditable ? (e) => setResult(e.target.value) : undefined}
-                    readOnly={!resultEditable}
+                  <PreviewTextArea
+                    value={result}
+                    stats={resultStats}
+                    onEdit={setResult}
+                    readOnly={controlsLocked}
                     dir="auto"
                     rows={10}
                     aria-label={tCommon("result")}
                   />
                 )}
 
-                <StatsFooter charCount={resultStats.charCount} lineCount={resultStats.lineCount} isReadOnly={!resultStats.isEditable} />
+                {effectiveViewMode === "diff" && diffSummary?.segments && (
+                  <StatsFooter charCount={resultStats.charCount} lineCount={resultStats.lineCount} isReadOnly={resultStats.isTooLong} />
+                )}
               </Card>
             )}
 
@@ -636,7 +616,7 @@ const ChineseConversion = () => {
           setT2sRules={setT2sRules}
         />
       )}
-    </Spin>
+    </div>
   );
 };
 
