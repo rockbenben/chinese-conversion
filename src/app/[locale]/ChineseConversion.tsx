@@ -4,7 +4,7 @@ import PreviewTextArea from "@/app/components/PreviewTextArea";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { App, Button, Card, Flex, Progress, Segmented, Select, Space, Switch, Tooltip, Typography } from "antd";
-import { CopyOutlined, DownloadOutlined, EditOutlined, HighlightOutlined, SwapOutlined, ThunderboltOutlined } from "@ant-design/icons";
+import { CopyOutlined, DownloadOutlined, EditOutlined, FileDoneOutlined, HighlightOutlined, SwapOutlined, ThunderboltOutlined } from "@ant-design/icons";
 import type { LocaleCode } from "js-opencc";
 import { useTranslations } from "next-intl";
 import StatsFooter from "@/app/components/StatsFooter";
@@ -315,7 +315,7 @@ const ChineseConversion = () => {
             {!isBatchMode && !result && (
               <div className={styles.resultEmptyCard}>
                 <div className={styles.emptyHead}>
-                  <span className={styles.accentDot} aria-hidden />
+                  <FileDoneOutlined className={styles.resultIcon} aria-hidden />
                   <span>{tCommon("result")}</span>
                 </div>
                 <div className={styles.emptyBody}>
@@ -329,10 +329,10 @@ const ChineseConversion = () => {
 
             {!isBatchMode && result && (
               <Card
-                className={styles.resultCard}
+                className={`text-editor-card ${styles.resultCard}`}
                 title={
                   <Space size={8} wrap>
-                    <span className={styles.accentDot} aria-hidden />
+                    <FileDoneOutlined className={styles.resultIcon} aria-hidden />
                     <span>{tCommon("result")}</span>
                     {lastRun && (
                       <span className={styles.directionPill}>
@@ -352,7 +352,7 @@ const ChineseConversion = () => {
                         {tCommon("resultToSource")}
                       </Button>
                     </Tooltip>
-                    <Button size="small" icon={<CopyOutlined aria-hidden />} onClick={() => void copyToClipboard(result)}>
+                    <Button type="text" size="small" icon={<CopyOutlined aria-hidden />} onClick={() => void copyToClipboard(result)}>
                       {tCommon("copy")}
                     </Button>
                     <Button type="primary" size="small" icon={<DownloadOutlined aria-hidden />} loading={exporting} onClick={handleExportFile}>
@@ -482,7 +482,6 @@ const ChineseConversion = () => {
               <span className={styles.groupLabel}>{t("customLanguage")}</span>
               <Select
                 className={styles.customSelect}
-                size="small"
                 disabled={controlsLocked}
                 value={customFrom}
                 onChange={setCustomFrom}
@@ -491,7 +490,6 @@ const ChineseConversion = () => {
               />
               <Tooltip title={t("swapLanguages")}>
                 <Button
-                  size="small"
                   icon={<SwapOutlined aria-hidden />}
                   aria-label={t("swapLanguages")}
                   disabled={controlsLocked}
@@ -500,14 +498,13 @@ const ChineseConversion = () => {
               </Tooltip>
               <Select
                 className={styles.customSelect}
-                size="small"
                 disabled={controlsLocked}
                 value={customTo}
                 onChange={setCustomTo}
                 options={localizedCnLanguages}
                 aria-label={t("customTargetLanguage")}
               />
-              <Button size="small" icon={<SwapOutlined aria-hidden />} loading={processing} disabled={controlsLocked} onClick={() => void handleCustomConversion()}>
+              <Button color="primary" variant="outlined" icon={<SwapOutlined aria-hidden />} loading={processing} disabled={controlsLocked} onClick={() => void handleCustomConversion()}>
                 {t("customConvert")}
               </Button>
             </div>
